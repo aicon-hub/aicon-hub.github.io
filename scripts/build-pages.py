@@ -192,7 +192,7 @@ def refresh_home():
   home=re.sub(r'View all \d+ guides','View all '+str(len(rows))+' guides',home)
   deadlines=''
   for x in dates:
-   day=x['date'][8:];month=datetime.fromisoformat(x['date']).strftime('%b').upper()
+   day=x['date'][8:10];month=datetime.fromisoformat(x['date'][:10]).strftime('%b').upper()
    deadlines+='<a class="dl-card" data-date="'+x['date']+'" href="'+esc(x['href'])+'"><span class="dl-date"><b>'+str(int(day))+'</b><small>'+month+'</small></span><span class="dl-info"><strong>'+esc(x['title'])+'</strong><small>'+esc(x['label'])+': '+day+' '+month+' '+x['date'][:4]+'</small><span class="dl-badge"></span></span></a>'
   home=re.sub(r'<a class="dl-card"[^>]*>.*?</a>','',home,flags=re.S)
   home=home.replace('<div class="dl-row">','<div class="dl-row">'+deadlines,1)
@@ -206,8 +206,8 @@ def refresh_home():
   home=re.sub(r'(<details class="archive">.*?)<ul class="posts">.*?</ul>',lambda m:m[1]+'<p><a href="posts/index.html">Open the full guide library →</a></p>',home,flags=re.S)
   deadlines=''
   for x in dates:
-   day=x['date'][8:];month=datetime.fromisoformat(x['date']).strftime('%b').upper()
-   days=(datetime.fromisoformat(x['date']).date()-datetime.fromisoformat(today).date()).days
+   day=x['date'][8:10];month=datetime.fromisoformat(x['date'][:10]).strftime('%b').upper()
+   days=(datetime.fromisoformat(x['date'][:10]).date()-datetime.fromisoformat(today).date()).days
    badge='Closes today' if days==0 else ('1 day left' if days==1 else str(days)+' days left')
    urgency=' days-left--today' if days==0 else (' days-left--soon' if days<=2 else '')
    deadlines+='<a class="deadline" data-date="'+x['date']+'" href="'+esc(x['href'])+'"><span class="date-box"><b>'+str(int(day))+'</b><small>'+month+'</small></span><span class="deadline-info"><strong>'+esc(x['title'])+'</strong><small>'+esc(x['label'])+': '+day+' '+month+' '+x['date'][:4]+'</small><span class="deadline-tags"><b class="days-left'+urgency+'">'+badge+'</b><span class="deadline-action">How to apply →</span></span></span></a>'
