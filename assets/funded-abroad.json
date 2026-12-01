@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "programs": [
     {
       "id": "grips-japan-2027",
@@ -256,6 +256,21 @@
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
       "cta": "DAAD scholarship database (official)",
       "verified": "2026-11-30"
+    },
+    {
+      "id": "taiwan-icdf-2027",
+      "name": "TaiwanICDF Higher Education Scholarship 2027 (Taiwan)",
+      "country": "Taiwan",
+      "type": "study",
+      "status": "open",
+      "deadline": "2027-03-15",
+      "deadlineLabel": "TaiwanICDF online application 1 December 2026 - 15 March 2027; your chosen university sets its own separate admission deadline.",
+      "funding": "Covers eligible tuition and compulsory university fees, a monthly living allowance by degree level, university-arranged accommodation, student insurance and international airfare, per the official award terms. Recipient only; no spouse or child benefits.",
+      "eligibility": "India is on the official 2027 eligible-country list (52 countries). Choose one of the 35 listed English-taught programs; bachelor's programs carry extra nationality restrictions, so master's and PhD are the usual routes for Indian applicants. You must also meet the university's own admission requirements.",
+      "note": "Two separate applications: the TaiwanICDF online scholarship form by 15 March 2027, and the chosen university's own admission application by its own deadline. The designated Taiwan overseas office may ask for additional documents or an interview. Source: official 2027 TaiwanICDF Application Guidebook.",
+      "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338",
+      "cta": "TaiwanICDF - apply (official)",
+      "verified": "2026-12-01"
     },
     {
       "id": "banach-nawa-2027",
