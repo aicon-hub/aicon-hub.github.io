@@ -1,9 +1,11 @@
 {
   "post_id": "samraksha-logo-edit-20261202",
   "article_url": "https://aicon-hub.github.io/posts/samraksha-portal-registration-licence-permit-holders-15-december-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "46801172584",
-  "message_ids": [],
+  "message_ids": [
+    682
+  ],
   "mode": "edit",
   "target_message_id": 682,
   "payload_sha256": "519957a55f1be5ff875b0ec17e990f3842e90b05f6b990d721f6065441ab8767"
