@@ -3,7 +3,7 @@
  try{saved=localStorage.getItem(key);}catch(e){}
  var media=window.matchMedia('(prefers-color-scheme: dark)');
  function apply(theme){root.dataset.theme=theme;root.style.colorScheme=theme;var b=document.getElementById('theme-toggle');if(b){b.textContent=theme==='dark'?'☀ Light mode':'☾ Dark mode';b.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',theme==='dark'?'true':'false');}}
- apply(saved==='dark'||saved==='light'?saved:'dark');
+ apply(saved==='dark'||saved==='light'?saved:(media.matches?'dark':'light'));
  function enrich(){
  var header=document.querySelector('header'),nav=header&&header.querySelector('nav'),brand=header&&header.querySelector('.logo,.brand');
  if(brand){brand.innerHTML='Ai<span>C</span>oN';brand.setAttribute('aria-label','AiCoN home');}
