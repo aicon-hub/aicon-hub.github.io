@@ -1,9 +1,11 @@
 {
   "post_id": "aicon-idroid-ios-on-android-20261210-edit1",
   "article_url": "https://aicon-hub.github.io/posts/idroid-ios-on-android-without-root-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "48510619656",
-  "message_ids": [],
+  "message_ids": [
+    692
+  ],
   "mode": "edit",
   "target_message_id": 692,
   "payload_sha256": "1983585b86304c68e33a0b61451a979f07c0cc2307ce4f56eb016497ae322c84"
