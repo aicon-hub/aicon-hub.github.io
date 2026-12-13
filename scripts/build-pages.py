@@ -322,6 +322,26 @@ def preserve_search_console_verification():
  if (OUT/name).read_bytes()!=source.read_bytes():
   raise ValueError('Search Console verification file was not preserved')
 
+def audit_description_fragments():
+ "Flag authored description tags that were cut mid-sentence and closed with a full stop."
+ import html as _html
+ bad=[]
+ for f in sorted((ROOT/'posts').glob('*.html')):
+  try:s=f.read_text(encoding='utf-8')
+  except Exception:continue
+  m=re.search(r'<meta (?:name="description" content="([^"]*)"|content="([^"]*)" name="description")',s)
+  if not m:continue
+  d=_html.unescape(m.group(1) or m.group(2)).strip()
+  if not d.endswith('.'):continue
+  core=d[:-1].strip()
+  if not core:continue
+  if re.search(re.escape(core)+r'\s+[a-z][^.<]{0,15}',s):
+   bad.append(f.name)
+ if bad:
+  print('Description audit: %d authored description(s) look cut mid-sentence:'%len(bad))
+  for b in bad[:20]:print('  ',b)
+ else:
+  print('Description audit: 0 cut descriptions')
 def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir();audit=[]
@@ -500,5 +520,6 @@ def main():
   page.write_text(text)
  from funded_discovery import apply as apply_funded_discovery
  apply_funded_discovery(OUT)
+ audit_description_fragments()
  print('Built',len(audit),'article cards')
 if __name__=='__main__':main()
