@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-13",
   "programs": [
     {
       "id": "grips-japan-2027",
@@ -127,15 +127,15 @@
       "name": "Chinese Government Scholarship (CSC) 2027/28",
       "country": "China",
       "type": "study",
-      "status": "expected",
-      "deadline": null,
-      "deadlineLabel": "2027/28 calls began rolling out at Chinese embassies on 23 October 2026; India's call is not out yet (last cycle it came in November)",
+      "status": "open",
+      "deadline": "2027-02-01",
+      "deadlineLabel": "Chinese Embassy in India online application (Program Category A, agency number 3561) closes 1 February 2027.",
       "funding": "Full funding for study in China: tuition, accommodation and a living stipend, by degree level.",
-      "eligibility": "Apply online via campuschina.org under the Chinese Embassy in India (agency number 3561). From the 2026/27 year, undergraduate applicants must also take the CSCA test.",
-      "note": "CSC never uses paid agents or intermediaries; apply only through the official system. campuschina.org could not be reached on 26 October 2026 (access block), so the campuschina entry was last directly verified on 20 October 2026; the 2027/28 rollout was confirmed via official Chinese embassy notices.",
+      "eligibility": "Apply online at campuschina.org under the Chinese Embassy in India, Program Category A, agency number 3561. No hard copies. Undergraduate applicants must also take the China Scholastic Competency Assessment (CSCA) and upload a valid score report; check the required subjects with each university.",
+      "note": "Official notice on the Chinese Embassy in India education office site (india.lxgz.org.cn/india/tzgg/2026103013432758886/), dated 30 October 2026, states the 2027/28 call is open. Attachments cover the eligibility and documents list, online application instructions and the physical examination form. CSC has authorised no agents or intermediaries; apply only through campuschina.org. The notice page is the verifiable source; campuschina.org itself still blocks automated checks.",
       "url": "https://www.campuschina.org/",
       "cta": "campuschina.org (official)",
-      "verified": "2026-10-20"
+      "verified": "2026-12-13"
     },
     {
       "id": "mext-research-2028",
