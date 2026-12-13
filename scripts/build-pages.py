@@ -23,19 +23,27 @@ class Page(HTMLParser):
  def handle_data(self,d):
   if self.in_h:self.h.append(d)
   if self.in_p:self.cur.append(d)
+ABBREV={'rs','no','nos','dr','mr','mrs','ms','st','jr','sr','fig','approx','etc','vs','eg','ie','inc','ltd','co','govt','dept','univ','pvt'}
 STOPWORDS={'and','or','but','with','for','to','of','in','on','at','by','from','as','the','a','an','that','which','who','its','their','his','her','our','is','are','was','were','be','been','into','than','about','per','under','over','after','before','when','where','how','what','why','not','no','if','so','also','plus','up','out','via','using','based','more','most','such','these','those','it'}
 def short(s,n=220):
  s=' '.join(s.split()).rstrip('\u2026 ').strip()
  if len(s)<=n:return s
  cut=s[:n]
- ends=[m.end() for m in re.finditer(r'[.!?](?=\s|$)',cut)]
+ ends=[]
+ for m in re.finditer(r'[.!?](?=\s|$)',cut):
+  j=m.end()
+  while j<len(s) and s[j].isspace():j+=1
+  nxt=s[j] if j<len(s) else ''
+  word=cut[:m.start()].rsplit(' ',1)[-1].rstrip('.,;:()"\u2019').lower()
+  if word in ABBREV or len(word)==1:continue
+  if nxt=='' or nxt.isupper() or nxt in '"\u201c\u2018([\u2014\u2013':ends.append(m.end())
  if ends:return s[:ends[-1]].rstrip()
  w=cut.rsplit(' ',1)[0].rstrip(' ,;:-')
  for _ in range(4):
   last=w.rsplit(' ',1)[-1].strip('.,;:()"\u2019').lower()
   if last in STOPWORDS:w=w.rsplit(' ',1)[0].rstrip(' ,;:-')
   else:break
- return w
+ return w.rstrip('.,;:!?-\u2013\u2014 ')
 def setmeta(text,name,value):
  pat=r'<meta\b(?=[^>]*(?:name|property)\s*=\s*[\"\x27]'+re.escape(name)+r'[\"\x27])[^>]*>'
  text=re.sub(pat,'',text,flags=re.I);attr='property' if name.startswith('og:') else 'name';return text.replace('</head>','<meta '+attr+'="'+name+'" content="'+escape(value,quote=True)+'"/>\n</head>',1)
