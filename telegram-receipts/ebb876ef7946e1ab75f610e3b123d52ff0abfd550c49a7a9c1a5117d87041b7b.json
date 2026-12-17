@@ -1,7 +1,9 @@
 {
   "post_id": "gemini-titanium-2026-12-17",
   "article_url": "https://aicon-hub.github.io/posts/google-gemini-titanium-periodic-table-cyber-defence.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "50042868291",
-  "message_ids": []
+  "message_ids": [
+    722
+  ]
 }
