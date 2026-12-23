@@ -1,7 +1,9 @@
 {
   "post_id": "anniv2-2026-12-23-square",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51252423640",
-  "message_ids": []
+  "message_ids": [
+    724
+  ]
 }
