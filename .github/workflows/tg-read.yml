@@ -14,6 +14,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      - name: Chain next long-poll while the group is active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s); a=$(cat inbox/active.txt 2>/dev/null || echo $now)
+          if [ $((now-a)) -lt 315360000 ]; then
+            for delay in 5 15 30 60 0; do
+              if timeout 10s gh workflow run tg-read.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+                exit 0
+              fi
+              if [ "$delay" -eq 0 ]; then
+                echo "Successor dispatch failed after 5 attempts; scheduled restart remains enabled."
+                exit 1
+              fi
+              echo "Successor dispatch failed; retrying in ${delay}s."
+              sleep "$delay"
+            done
+          fi
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -119,21 +137,3 @@ jobs:
           sh('git', 'add', 'inbox'); sh('git', 'commit', '-m', 'inbox'); sh('git', 'push', 'origin', 'tg-inbox')
           PYCODE
           python3 reader.py
-      - name: Chain next long-poll while the group is active
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          now=$(date +%s); a=$(cat inbox/active.txt 2>/dev/null || echo $now)
-          if [ $((now-a)) -lt 315360000 ]; then
-            for delay in 5 15 30 60 0; do
-              if timeout 10s gh workflow run tg-read.yml --repo "$GITHUB_REPOSITORY" --ref main; then
-                exit 0
-              fi
-              if [ "$delay" -eq 0 ]; then
-                echo "Successor dispatch failed after 5 attempts; scheduled restart remains enabled."
-                exit 1
-              fi
-              echo "Successor dispatch failed; retrying in ${delay}s."
-              sleep "$delay"
-            done
-          fi
