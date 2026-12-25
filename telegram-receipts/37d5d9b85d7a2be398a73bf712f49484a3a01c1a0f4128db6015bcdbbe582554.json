@@ -1,7 +1,9 @@
 {
   "post_id": "koya-fresh-2026-12-25-status2",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51700800018",
-  "message_ids": []
+  "message_ids": [
+    728
+  ]
 }
