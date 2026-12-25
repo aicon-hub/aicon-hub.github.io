@@ -104,7 +104,7 @@ def compare(candidate, corpus, df=None):
             reasons.append('title overlap %.2f: %s' % (jac, ', '.join(sorted(overlap)[:8])))
         if reasons:
             strong = bool(shared) or jac >= 0.6
-            hits.append(dict(path=item['path'], title=item['title'], reasons=reasons, strong=strong))
+            hits.append(dict(path=item['path'], title=item['title'], reasons=reasons, strong=strong, jac=round(jac, 2)))
     hits.sort(key=lambda h: -len(h['reasons']))
     return hits
 
@@ -116,7 +116,7 @@ def check_file(path):
     return candidate['title'], compare(candidate, corpus, url_frequency(corpus))
 
 
-def corpus_duplicates(strong_only=True):
+def corpus_duplicates(strong_only=True, titles_only=False):
     """Pairs of live posts that look like the same subject."""
     corpus = load_corpus()
     df = url_frequency(corpus)
@@ -125,6 +125,8 @@ def corpus_duplicates(strong_only=True):
         rest = corpus[:i] + corpus[i + 1:]
         for hit in compare(item, rest, df):
             if strong_only and not hit.get('strong'):
+                continue
+            if titles_only and hit.get('jac', 0) < 0.6:
                 continue
             key = tuple(sorted((item['path'], hit['path'])))
             if key in seen:

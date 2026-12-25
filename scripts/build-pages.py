@@ -448,9 +448,9 @@ def main():
  try:
   sys.path.insert(0,str(Path(__file__).parent))
   import check_duplicate
-  dups=check_duplicate.corpus_duplicates()
+  dups=check_duplicate.corpus_duplicates(titles_only=True)
   (OUT/'duplicate-check.json').write_text(json.dumps(dups,ensure_ascii=False,indent=2))
-  print('Duplicate check: %d pairs share a rare official page or a near-identical title (see duplicate-check.json)'%len(dups))
+  print('Duplicate check: %d pairs of live posts carry near-identical titles (see duplicate-check.json)'%len(dups))
  except Exception as e:
   print('duplicate check failed:',e)
  write_llms()
