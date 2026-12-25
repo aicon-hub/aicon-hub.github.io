@@ -61,6 +61,11 @@ def transform(text,path):
  t2=re.sub(r'\s*[|\u2013\u2014-]\s*AiCoN.*$','',title).strip()
  text=re.sub(r'<title>.*?</title>','<title>'+t2+' | AiCoN</title>',text,count=1,flags=re.S)
  for n,v in [('description',desc),('og:type','article'),('og:site_name','AiCoN'),('og:title',title),('og:description',desc),('og:url',url),('twitter:card','summary_large_image' if image else 'summary'),('twitter:title',title),('twitter:description',desc)]:text=setmeta(text,n,v)
+ # article:published_time must follow the page's own structured datePublished, never the shell it was built on.
+ ldp=re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"',text)
+ if ldp:
+  text=re.sub(r'<meta\b(?=[^>]*property\s*=\s*[\"\x27]article:published_time[\"\x27])[^>]*>','',text,flags=re.I)
+  text=text.replace('</head>','<meta property="article:published_time" content="'+ldp.group(1)+'"/>\n</head>',1)
  if image:
   for n in ['og:image','twitter:image']:text=setmeta(text,n,image)
  if 'assets/2026/' not in text and 'assets/theme.js' not in text:text=text.replace('</head>','<script defer src="../assets/theme.js?v=20261008share1"></script></head>',1)
