@@ -443,6 +443,16 @@ def main():
  from official_galleries import apply as official_galleries_apply; official_galleries_apply(OUT)
  from subject_logos import apply as subject_logos_apply; subject_logos_apply(OUT)
  seo_pass()
+ # Duplicate guard: flag live posts that share a rare official page or a near-identical title,
+ # so a rebuilt contest or scheme is caught instead of published a second time.
+ try:
+  sys.path.insert(0,str(Path(__file__).parent))
+  import check_duplicate
+  dups=check_duplicate.corpus_duplicates()
+  (OUT/'duplicate-check.json').write_text(json.dumps(dups,ensure_ascii=False,indent=2))
+  print('Duplicate check: %d pairs share a rare official page or a near-identical title (see duplicate-check.json)'%len(dups))
+ except Exception as e:
+  print('duplicate check failed:',e)
  write_llms()
  preserve_search_console_verification()
 
