@@ -1,7 +1,9 @@
 {
   "post_id": "isro-start-2027-2026-12-25-status",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51789465673",
-  "message_ids": []
+  "message_ids": [
+    734
+  ]
 }
