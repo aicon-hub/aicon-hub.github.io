@@ -293,7 +293,20 @@ def apply(out):
    text=re.sub(r'<meta\b(?=[^>]*(?:name|property)=["\x27](?:og:image(?::(?:width|height))?|twitter:image)["\x27])[^>]*>','',text,flags=re.I)
    text=re.sub(r'("image"\s*:\s*)"https://aicon-hub.github.io/assets/og/[^"<>]+"\s*,?', '',text)
    text=re.sub(r'<p\b[^>]*class=["\x27][^"\x27]*media-credit[^"\x27]*["\x27][^>]*>.*?</p>','',text,flags=re.S)
-   text=re.sub(r'(<meta[^>]*(?:name|property)=["\x27]twitter:card["\x27][^>]*content=["\x27])summary_large_image',r'\1summary',text)
+   # Share card from the post's own first image. A post with no image keeps no tags.
+   share=''
+   for cand in re.finditer(r'<img\b[^>]*\bsrc=["\x27]([^"\x27]+)["\x27]',text,re.I):
+    src=cand.group(1).strip()
+    if not src or src.startswith(('data:','blob:')) or 'avatar' in src or 'app-icon' in src:continue
+    share=src if src.startswith('http') else 'https://aicon-hub.github.io/'+src.replace('../','')
+    break
+   if share:
+    for key in ['og:image','twitter:image']:
+     pat=r'<meta\b(?=[^>]*(?:name|property)=["\x27]'+key+r'["\x27])[^>]*>'
+     text=re.sub(pat,'',text);text=text.replace('</head>','<meta '+('property' if key=='og:image' else 'name')+'="'+key+'" content="'+escape(share,quote=True)+'"/></head>',1)
+    text=re.sub(r'(<meta[^>]*(?:name|property)=["\x27]twitter:card["\x27][^>]*content=["\x27])summary["\x27]',r'\1summary_large_image"',text)
+   else:
+    text=re.sub(r'(<meta[^>]*(?:name|property)=["\x27]twitter:card["\x27][^>]*content=["\x27])summary_large_image',r'\1summary',text)
   page.write_text(text)
  for slug,x in records.items():
   p=out/'posts'/(slug+'.html')
