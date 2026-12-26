@@ -1,7 +1,9 @@
 {
   "post_id": "google-meet-2026-12-27-b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52027575276",
-  "message_ids": []
+  "message_ids": [
+    787
+  ]
 }
