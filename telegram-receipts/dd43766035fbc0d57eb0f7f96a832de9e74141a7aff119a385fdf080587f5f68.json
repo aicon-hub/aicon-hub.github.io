@@ -1,7 +1,9 @@
 {
   "post_id": "claude56-2026-12-26-b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51870739300",
-  "message_ids": []
+  "message_ids": [
+    738
+  ]
 }
