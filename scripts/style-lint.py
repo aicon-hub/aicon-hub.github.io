@@ -119,6 +119,18 @@ def lint(path):
     fails = []
     for word, fix in WORDS.items():
         for m in re.finditer(r'\b' + re.escape(word) + r'\w*', low):
+            a = m.start()
+            while a > 0 and not text[a - 1].isspace():
+                a -= 1
+            b = m.end()
+            while b < len(text) and not text[b].isspace():
+                b += 1
+            token = text[a:b]
+            around = text[max(0, m.start() - 12):m.end()]
+            proper = bool(re.search(r'[A-Z][a-z]+\s+' + re.escape(text[m.start():m.end()]), around))
+            if '@' in token or '/' in token or '@' in around or '/' in around or proper:
+                # A company's programme name, its email address and its URL are not style.
+                continue
             fails.append((word, 'word', fix, sentence_around(text, m.start(), m.end())))
     for name, pat in SHAPES:
         for m in re.finditer(pat, text, re.I):
