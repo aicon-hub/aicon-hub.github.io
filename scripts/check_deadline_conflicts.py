@@ -15,6 +15,7 @@ MONTHS = 'January|February|March|April|May|June|July|August|September|October|No
 DATE = re.compile(r'(\d{1,2})\s+(?:' + MONTHS + r')\s+(\d{4})', re.I)
 VERBS = r'(?:close[sd]?|closing|open(?:s|ed)?|end(?:s|ed)?|apply by|last date|deadline|due|verification|register by|registration)'
 KEY = re.compile(VERBS + r'[^.\d]{0,60}$', re.I)
+HISTORY = re.compile(r'\b(earlier|previous|previously|then showed|supersedes|superseded|before the extension|now shows|used to)\b', re.I)
 
 
 def body(raw):
@@ -35,18 +36,25 @@ def check(path):
     seen = {}
     for m in DATE.finditer(text):
         before = text[max(0, m.start() - 90):m.start()]
+        sentence = text[max(0, m.start() - 220):m.end()]
+        if HISTORY.search(sentence):
+            # A post that narrates an extension says so ("earlier check", "superseded"),
+            # and two dated lines there are history, not a contradiction.
+            continue
         km = KEY.search(before)
         if not km:
             continue
         key = norm(km.group(0))
-        if not key:
+        if not key or 'verification' in key:
+            # NSP scheme tables list a verification date per scheme, so one post
+            # can carry four of them without contradicting itself.
             continue
         seen.setdefault(key, set()).add(f'{int(m.group(1))} {m.group(0).split()[1].capitalize()} {m.group(2)}')
     return {k: v for k, v in seen.items() if len(v) > 1}
 
 
 def main(argv):
-    paths = argv or sorted(str(p) for p in Path('posts').glob('*.html'))
+    paths = argv or sorted(str(p) for p in Path('posts').glob('*.html') if p.name != 'index.html')
     flagged = 0
     for p in paths:
         try:
