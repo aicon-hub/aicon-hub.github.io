@@ -1,7 +1,9 @@
 {
   "post_id": "claude-dictation-2026-12-26-a",
   "article_url": "https://aicon-hub.github.io/posts/claude-malayalam-dictation-60-languages-voice-mode-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51936831912",
-  "message_ids": []
+  "message_ids": [
+    769
+  ]
 }
