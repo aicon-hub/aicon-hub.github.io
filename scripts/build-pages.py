@@ -50,7 +50,11 @@ def setmeta(text,name,value):
 def transform(text,path):
  p=Page();p.feed(text)
  if not p.article or not p.h:return text,None
- title=p.meta.get('aicon:seo-title') or ' '.join(''.join(p.h).split());generic='AiCoN: your safe space for tech and AI.'
+ h1m=re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S)
+ # Bilingual posts carry a second h1 in the Malayalam block; the title must be the first h1 only,
+ # never both glued together.
+ first_h1=' '.join(unescape(re.sub(r'<[^>]+>',' ',h1m.group(1))).split()) if h1m else ''
+ title=p.meta.get('aicon:seo-title') or first_h1 or ' '.join(''.join(p.h).split());generic='AiCoN: your safe space for tech and AI.'
  desc=p.meta.get('og:description') or p.meta.get('description') or next((x for x in p.ps if x),title)
  if desc.startswith(generic):desc=next((x for x in p.ps if x),title)
  desc=short(desc);url=p.links.get('canonical') or 'https://aicon-hub.github.io/'+path
