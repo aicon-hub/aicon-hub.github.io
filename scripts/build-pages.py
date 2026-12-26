@@ -59,9 +59,16 @@ def transform(text,path):
  if desc.startswith(generic):desc=next((x for x in p.ps if x),title)
  desc=short(desc);url=p.links.get('canonical') or 'https://aicon-hub.github.io/'+path
  image=p.meta.get('og:image')
+ from urllib.parse import urljoin
  if not image and p.image:
-  from urllib.parse import urljoin
   image=urljoin(url,p.image)
+ if not image:
+  # Share card: use the post's own first image. Never invent one for a post that has none.
+  body=body_of(text) if 'body_of' in globals() else text
+  for cand in re.finditer(r'<img\b[^>]*\bsrc=["\x27]([^"\x27]+)["\x27]',body,re.I):
+   src=cand.group(1).strip()
+   if not src or src.startswith(('data:','blob:')) or 'avatar' in src or 'app-icon' in src:continue
+   image=urljoin(url,src); break
  t2=re.sub(r'\s*[|\u2013\u2014-]\s*AiCoN.*$','',title).strip()
  text=re.sub(r'<title>.*?</title>','<title>'+t2+' | AiCoN</title>',text,count=1,flags=re.S)
  for n,v in [('description',desc),('og:type','article'),('og:site_name','AiCoN'),('og:title',title),('og:description',desc),('og:url',url),('twitter:card','summary_large_image' if image else 'summary'),('twitter:title',title),('twitter:description',desc)]:text=setmeta(text,n,v)
