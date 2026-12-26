@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Find an existing AiCoN post for the same contest, scheme or product.
 
-Two posts are treated as the same thing when they share an official page they
-both cite, or when their titles carry the same distinctive words. Used before
-staging a package (python3 scripts/check_duplicate.py package.html) and by the
-build, which prints whatever it finds and writes _site/duplicate-check.json.
+Two posts are treated as the same subject when their titles carry the same
+distinctive words, when they share two or more official pages, or when the page
+they share is the only source one of them cites. A single shared page on its own
+is reported as a shared source, not as a match: two posts can cite the same
+roundup or notice for a recommendation and still be about different things.
+Used before staging a package (python3 scripts/check_duplicate.py package.html)
+and by the build, which prints whatever it finds and writes
+_site/duplicate-check.json.
 """
 import json
 import re
@@ -102,10 +106,17 @@ def compare(candidate, corpus, df=None):
             reasons.append('title overlap %.2f: %s' % (jac, ', '.join(sorted(overlap)[:8])))
         elif shared and jac >= 0.3:
             reasons.append('title overlap %.2f: %s' % (jac, ', '.join(sorted(overlap)[:8])))
-        if reasons:
-            strong = bool(shared) or jac >= 0.6
-            hits.append(dict(path=item['path'], title=item['title'], reasons=reasons, strong=strong, jac=round(jac, 2)))
-    hits.sort(key=lambda h: -len(h['reasons']))
+        if not reasons:
+            continue
+        subject = bool(
+            jac >= 0.6
+            or len(shared) >= 2
+            or (shared and min(len(candidate['urls']), len(item['urls'])) <= 1)
+        )
+        hits.append(dict(path=item['path'], title=item['title'], reasons=reasons,
+                         strong=subject, subject=subject, shared=sorted(shared)[:3],
+                         jac=round(jac, 2)))
+    hits.sort(key=lambda h: (not h['subject'], -len(h['reasons'])))
     return hits
 
 
@@ -150,18 +161,27 @@ def main(argv):
         print('usage: check_duplicate.py <article.html> [...] | --all')
         return 2
     found = False
+    shared_only = False
     for t in targets:
         title, hits = check_file(t)
         print('checking: %s' % title)
         if not hits:
             print('  no existing post matches this by official page or title')
             continue
-        found = True
         for h in hits:
-            print('  MATCH %s' % h['path'])
-            print('        %s' % h['title'])
-            for r in h['reasons']:
-                print('        - %s' % r)
+            if h['subject']:
+                found = True
+                print('  MATCH %s' % h['path'])
+                print('        %s' % h['title'])
+                for r in h['reasons']:
+                    print('        - %s' % r)
+            else:
+                shared_only = True
+                print('  SHARED SOURCE %s' % h['path'])
+                print('        %s' % h['title'])
+                print('        - cites the same page, background only: %s' % ', '.join(h['shared']))
+    if not found and shared_only:
+        print('  no subject overlap: the shared page is a source both posts cite')
     return 1 if found else 0
 
 
