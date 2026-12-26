@@ -1,7 +1,9 @@
 {
   "post_id": "rbi-alerts-2026-12-26-b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "51964511790",
-  "message_ids": []
+  "message_ids": [
+    780
+  ]
 }
