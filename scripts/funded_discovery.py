@@ -9,5 +9,6 @@ def apply(out):
   t=t.replace('</head>','<link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head>',1)
   m=re.search(r'<nav\b[^>]*aria-label="Main"[^>]*>',t)
   if m and 'href="/funded/"' not in t[m.end():t.find('</nav>',m.end())]:t=t[:m.end()]+'<a href="/funded/">Funded Abroad</a>'+t[m.end():]
-  if '</footer>' in t:t=t.replace('</footer>','<div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer>',1)
+  # Add the footer line once. Packages built from an older shell can already carry it.
+  if '</footer>' in t and 'fd-footer' not in t:t=t.replace('</footer>','<div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer>',1)
   p.write_text(t)
