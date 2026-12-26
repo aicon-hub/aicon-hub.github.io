@@ -1,7 +1,9 @@
 {
   "post_id": "google-recovery-2026-12-27-b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52027479115",
-  "message_ids": []
+  "message_ids": [
+    786
+  ]
 }
