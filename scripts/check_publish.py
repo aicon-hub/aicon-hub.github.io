@@ -88,6 +88,8 @@ def main(argv):
     add('sitemap entry', f'/posts/{slug}.html' in sitemap)
     add('source line', bool(re.search(r'Sources checked|Official sources', raw)))
     add('no em or en dash', not re.search(r'[\u2013\u2014]', raw))
+    fd_count = raw.count('class="fd-footer"')
+    add('footer renders once', fd_count <= 1, f'{fd_count} Funded Abroad footer divs in the source')
     if poster_dir:
         for name, ok, detail in poster_findings(poster_dir, notes):
             add(name, ok, detail if not ok else '')
