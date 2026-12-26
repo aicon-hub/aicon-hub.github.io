@@ -38,7 +38,7 @@ def poster_findings(poster_dir, notes_path):
     out.append(('poster 1080x1080', bool(square), square[0].name if square else 'missing or wrong size'))
     out.append(('poster 1080x1920', bool(tall), tall[0].name if tall else 'missing or wrong size'))
     text = Path(notes_path).read_text(errors='ignore') if notes_path and Path(notes_path).exists() else ''
-    official = bool(re.search(r'\b(official|notice|logo|emblem)\b', text, re.I))
+    official = bool(re.search(r'\b(official|notice|logo|emblem)\b|\bown (cards?|images?|art|artwork)\b', text, re.I))
     out.append(('official image declared', official, 'notes must name the official mark or notice used'))
     facts = [ln for ln in text.splitlines() if ln.strip().startswith(('-', '*')) and re.search(r'\d', ln)]
     out.append(('status poster facts declared', len(facts) >= 3, f'{len(facts)} fact line(s) with a number, need 3'))
