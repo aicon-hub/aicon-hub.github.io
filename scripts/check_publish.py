@@ -7,8 +7,43 @@ Reports each item as OK or MISSING. It checks the page and its listing entry;
 it does not judge the facts inside the post.
 """
 import re
+import struct
 import sys
 from pathlib import Path
+
+
+def png_size(path):
+    """Return (width, height) from a PNG header, or None."""
+    try:
+        head = Path(path).read_bytes()[:24]
+    except OSError:
+        return None
+    if len(head) < 24 or head[:8] != b'\x89PNG\r\n\x1a\n':
+        return None
+    return struct.unpack('>II', head[16:24])
+
+
+def poster_findings(poster_dir, notes_path):
+    """Check the two posters a package must carry.
+
+    The artwork itself still needs an eye: this checks the files, their exact
+    size, and that the package declares the official image it used and the facts
+    the status poster carries. It cannot read the pixels.
+    """
+    out = []
+    d = Path(poster_dir)
+    files = sorted(d.rglob('*.png')) if d.exists() else []
+    square = [f for f in files if png_size(f) == (1080, 1080)]
+    tall = [f for f in files if png_size(f) == (1080, 1920)]
+    out.append(('poster 1080x1080', bool(square), square[0].name if square else 'missing or wrong size'))
+    out.append(('poster 1080x1920', bool(tall), tall[0].name if tall else 'missing or wrong size'))
+    text = Path(notes_path).read_text(errors='ignore') if notes_path and Path(notes_path).exists() else ''
+    official = bool(re.search(r'\b(official|notice|logo|emblem)\b', text, re.I))
+    out.append(('official image declared', official, 'notes must name the official mark or notice used'))
+    facts = [ln for ln in text.splitlines() if ln.strip().startswith(('-', '*')) and re.search(r'\d', ln)]
+    out.append(('status poster facts declared', len(facts) >= 3, f'{len(facts)} fact line(s) with a number, need 3'))
+    out.append(('disclaimer declared', 'not a government publication' in text or 'disclaimer' in text.lower(), 'notes must say the disclaimer is on the posters'))
+    return out
 
 
 def main(argv):
@@ -17,6 +52,13 @@ def main(argv):
         return 2
     path = Path(argv[0])
     flags = set(a for a in argv[1:] if a.startswith('--'))
+    poster_dir = None
+    notes = None
+    for i, a in enumerate(argv):
+        if a == '--posters' and i + 1 < len(argv):
+            poster_dir = argv[i + 1]
+        if a == '--notes' and i + 1 < len(argv):
+            notes = argv[i + 1]
     raw = path.read_text(errors='ignore')
     slug = path.stem
     index = Path('posts/index.html').read_text(errors='ignore')
@@ -44,7 +86,11 @@ def main(argv):
         add('language toggle', False, 'Malayalam body present without a toggle')
     add('card in posts index', f'href="/posts/{slug}.html"' in index or f'href="{slug}.html"' in index)
     add('sitemap entry', f'/posts/{slug}.html' in sitemap)
+    add('source line', bool(re.search(r'Sources checked|Official sources', raw)))
     add('no em or en dash', not re.search(r'[\u2013\u2014]', raw))
+    if poster_dir:
+        for name, ok, detail in poster_findings(poster_dir, notes):
+            add(name, ok, detail if not ok else '')
 
     bad = 0
     for name, ok, detail in rows:
