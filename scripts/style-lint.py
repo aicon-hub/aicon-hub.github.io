@@ -127,7 +127,9 @@ def lint(path):
                 b += 1
             token = text[a:b]
             around = text[max(0, m.start() - 12):m.end()]
-            proper = bool(re.search(r'[A-Z][a-z]+\s+' + re.escape(text[m.start():m.end()]), around))
+            matched = text[m.start():m.end()]
+            proper = bool(re.search(r'[A-Z][a-z]+\s+' + re.escape(matched), around)) or (
+                len(matched.split()) > 1 and matched == matched.title())
             if '@' in token or '/' in token or '@' in around or '/' in around or proper:
                 # A company's programme name, its email address and its URL are not style.
                 continue
