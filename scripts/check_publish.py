@@ -168,6 +168,12 @@ def main(argv):
     add('JSON-LD Article', '"@type": "Article"' in raw or '"@type":"Article"' in raw)
     kind, reason = post_kind(raw, flags)
     print('Post kind: ' + kind + ' (' + reason + ')')
+    if kind == 'government' and reason != '--government flag':
+        print('Review note: the government kind rests on ' + reason + ', not on an explicit flag. '
+              'Check that this really is a government notice before relying on the line requirement.')
+    elif kind == 'general':
+        print('Review note: no government signal found. A government notice that cites no official domain '
+              'would be read as general here.')
     if kind == 'government':
         add('disclaimer line', 'not a government publication' in raw)
     else:
