@@ -79,6 +79,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <h2>Sign-in and your data</h2>
 <p>Per BitChord's source code, the Google login is a page loaded inside the app, and the resulting session is kept on the phone. The code stores it in Android's encrypted preferences, and falls back to a plain-text preferences file on devices where the Android Keystore cannot be used. The app's backup rules exclude both files from Android cloud backup and device transfer. This is what the code says. We did not audit the released APK, and we could not confirm that the APK matches the published source.</p>
 <p>Two practical points. Signing out in BitChord also disconnects its Discord and Spotify links, per the v1.8.1 notes. And because it is an unofficial client, you may prefer a secondary Google account.</p>
+<h2>How to download and install it</h2>
+<p>BitChord's own README gives one route: the signed APK on its GitHub Releases page. There is no F-Droid listing, and the project does not publish on Google Play.</p>
+<p>That last point needs a warning. A Play Store app called "BitChord - Music &amp; Playlists" exists, published by BUBLLC, it shows ads and it holds a 1.5 star rating from about 256 reviews. It is not this project. The open-source BitChord is ad-free, GPLv3, and ships from GitHub only. Checked 27 December 2026.</p>
+<p>Where to get it:</p>
+<ul>
+<li>All releases: <a href="https://github.com/TeamBitChord/BitChord/releases" rel="noopener" target="_blank">github.com/TeamBitChord/BitChord/releases</a>. The project moved to this address from github.com/kushagrasinghx/BitChord, and the old one still redirects here.</li>
+<li>Current release: v1.12, published 24 December 2026, with the notes and files on the <a href="https://github.com/TeamBitChord/BitChord/releases/tag/v1.12" rel="noopener" target="_blank">v1.12 release page</a>.</li>
+<li>Phone app: BitChord-v1.12.apk, about 86 MB, works on any phone. The same page carries three smaller builds split by chip: arm64-v8a for most phones from recent years, armeabi-v7a for older 32-bit phones, x86_64 for emulators. Take the universal file unless you know which one your phone needs.</li>
+<li>TV app: BitChordTV-v1.12.apk, on the same page, with the same three splits, about 70 MB for the universal file.</li>
+<li>Windows, macOS and Linux: BitChord for PC at <a href="https://github.com/TeamBitChord/BitChord-PC" rel="noopener" target="_blank">github.com/TeamBitChord/BitChord-PC</a>.</li>
+</ul>
+<p>Install on an Android phone:</p>
+<ol>
+<li>Open the release page on the phone and tap the APK you want, or download it on a computer and copy it across.</li>
+<li>Tap the downloaded file. Android asks which app may install unknown apps. Allow it for the browser or file manager you used: Settings, Apps, Special app access, Install unknown apps.</li>
+<li>Confirm the install. Play Protect may warn that it does not know the app, because the file did not come from Play. That is expected for a sideloaded APK. Install only a file you took from the Releases page.</li>
+<li>Updates arrive the same way: download the newer APK and install it over the old one. Do not install the Play Store app of the same name beside it.</li>
+</ol>
+<p>Links checked on 27 December 2026: the Releases page, the v1.12 release page, the universal APK file link and the PC repository all resolve. The file sizes are the ones the release page reports.</p>
 <h2>Before you install</h2>
 <ul>
 <li>Download only from the official Releases page linked below. Sideloading means Android asks you to allow "Install unknown apps" for the browser or file manager you use.</li>
