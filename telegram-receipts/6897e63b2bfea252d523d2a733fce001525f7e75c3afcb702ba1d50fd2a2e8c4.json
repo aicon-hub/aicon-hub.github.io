@@ -1,7 +1,9 @@
 {
   "post_id": "wg2-2026-12-27-square",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52148590340",
-  "message_ids": []
+  "message_ids": [
+    837
+  ]
 }
