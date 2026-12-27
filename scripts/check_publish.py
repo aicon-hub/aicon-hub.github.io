@@ -46,6 +46,71 @@ def poster_findings(poster_dir, notes_path):
     return out
 
 
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+     'August', 'September', 'October', 'November', 'December'])}
+
+STOPWORDS = set('''a an the and or of for to in on at by with from is are was were this that these those
+your you our we it its as into about after before how what why when where who which not no if so also
+new free guide 2026 2027 india indian kerala online apply application applications form last date
+close closes closing open opens entry entries enter register registration rs check checked here full
+details official page site read more all can will may must now'''.split())
+
+
+def byline_dates(raw):
+    """Published and checked dates as printed in the byline, as ISO strings."""
+    out = {}
+    m = re.search(r'Published\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})', raw)
+    if m and m.group(2) in MONTHS:
+        out['published'] = '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+    m = re.search(r'checked\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})', raw)
+    if m and m.group(2) in MONTHS:
+        out['checked'] = '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+    return out
+
+
+def words(text):
+    return {w for w in re.findall(r'[a-z0-9]+', text.lower()) if len(w) > 2 and w not in STOPWORDS}
+
+
+def head_findings(raw):
+    """The head must describe this post, not the one the package was built from."""
+    out = []
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', raw, re.S)
+    title = re.sub(r'<[^>]+>', ' ', h1.group(1)) if h1 else ''
+    title_words = words(title)
+
+    desc = re.search(r'<meta name="description" content="([^"]*)"', raw)
+    if desc:
+        shared = title_words & words(desc.group(1))
+        out.append(('description names this post', len(shared) >= 2,
+                    'shares only %d words with the title: %s' % (len(shared), desc.group(1)[:70])))
+    else:
+        out.append(('description names this post', False, 'no description meta'))
+
+    ld = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', raw)
+    ldm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', raw)
+    by = byline_dates(raw)
+    ok = True
+    detail = ''
+    if ld and by.get('published') and ld.group(1) != by['published']:
+        ok = False
+        detail = 'datePublished %s but byline says %s' % (ld.group(1), by['published'])
+    if ldm and ld and ldm.group(1) < ld.group(1):
+        ok = False
+        detail = (detail + '; ' if detail else '') + 'dateModified %s is before datePublished %s' % (ldm.group(1), ld.group(1))
+    out.append(('JSON-LD dates match the byline', ok, detail))
+
+    og = re.search(r'property="og:image" content="([^"]+)"', raw)
+    own = False
+    if og:
+        name = og.group(1).rsplit('/', 1)[-1]
+        own = any(m.group(1).rsplit('/', 1)[-1] == name
+                  for m in re.finditer(r'<img\b[^>]*\bsrc="([^"]+)"', raw))
+    out.append(('share image is the post\'s own', bool(og) and own,
+                'og:image is not a figure on this page' if og else 'no og:image'))
+    return out
+
 def main(argv):
     if not argv:
         print(__doc__)
@@ -88,6 +153,8 @@ def main(argv):
     add('sitemap entry', f'/posts/{slug}.html' in sitemap)
     add('source line', bool(re.search(r'Sources checked|Official sources', raw)))
     add('no em or en dash', not re.search(r'[\u2013\u2014]', raw))
+    for name, ok, detail in head_findings(raw):
+        add(name, ok, detail)
     fd_count = raw.count('class="fd-footer"')
     add('footer renders once', fd_count <= 1, f'{fd_count} Funded Abroad footer divs in the source')
     if poster_dir:

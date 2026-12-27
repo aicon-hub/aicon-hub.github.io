@@ -3,6 +3,18 @@ from pathlib import Path
 from html import escape
 import json,re
 
+# A credit paragraph can also carry the page's independence line. Stripping those
+# would silently remove a disclaimer from the live page, so keep any paragraph
+# that reads as one and only drop the artwork credits.
+DISCLAIMER = re.compile(r'not a government publication|not affiliated|independent guide', re.I)
+
+
+def strip_media_credits(text):
+    def keep(m):
+        return m.group(0) if DISCLAIMER.search(m.group(0)) else ''
+    return re.sub(r'<p\b[^>]*class=["\x27][^"\x27]*media-credit[^"\x27]*["\x27][^>]*>.*?</p>', keep, text, flags=re.S)
+
+
 def apply(out):
  registry=Path(__file__).with_name('official-remote-media.json')
  records=json.loads(registry.read_text()) if registry.exists() else {}
@@ -292,7 +304,7 @@ def apply(out):
    text=re.sub(r'<img\b[^>]*class=["\x27][^"\x27]*\bcover\b[^"\x27]*["\x27][^>]*>','',text,flags=re.I)
    text=re.sub(r'<meta\b(?=[^>]*(?:name|property)=["\x27](?:og:image(?::(?:width|height))?|twitter:image)["\x27])[^>]*>','',text,flags=re.I)
    text=re.sub(r'("image"\s*:\s*)"https://aicon-hub.github.io/assets/og/[^"<>]+"\s*,?', '',text)
-   text=re.sub(r'<p\b[^>]*class=["\x27][^"\x27]*media-credit[^"\x27]*["\x27][^>]*>.*?</p>','',text,flags=re.S)
+   text=strip_media_credits(text)
    # Share card from the post's own first image. A post with no image keeps no tags.
    share=''
    for cand in re.finditer(r'<img\b[^>]*\bsrc=["\x27]([^"\x27]+)["\x27]',text,re.I):
@@ -333,7 +345,7 @@ def apply(out):
   img='<img class="cover official-remote-media" src="'+escape(u,quote=True)+'" alt="'+label+'; independent guide, not sponsored" referrerpolicy="no-referrer" width="'+str(w)+'" height="'+str(h)+'" style="object-fit:contain;width:100%;max-width:'+(str(x.get('display_max_width','240px')) if logo else '100%')+';height:auto;max-height:460px;border-radius:0;background:'+escape(x.get('background','#fff' if logo else 'transparent'),quote=True)+'"/>'
   if re.search(r'<img\b[^>]*class=["\x27][^"\x27]*\bcover\b',text,re.I):text=re.sub(r'<img\b[^>]*class=["\x27][^"\x27]*\bcover\b[^"\x27]*["\x27][^>]*>',lambda _:img,text,count=1,flags=re.I)
   else:text=text.replace('</h1>','</h1>'+img,1)
-  text=re.sub(r'<p\b[^>]*class=["\x27][^"\x27]*media-credit[^"\x27]*["\x27][^>]*>.*?</p>','',text,flags=re.S)
+  text=strip_media_credits(text)
   notice=x.get('credit_notice')
   if notice:
    nurl=x.get('credit_url') or source
