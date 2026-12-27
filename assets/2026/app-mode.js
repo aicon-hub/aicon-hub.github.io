@@ -183,9 +183,14 @@ window.AiCoNUpdate = (function(){
     try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
     catch(e){ return new Date().toISOString().slice(0,10); }
   }
-  function adDays(date, today){ return Math.round((Date.parse(date+'T00:00:00Z') - Date.parse(today+'T00:00:00Z'))/86400000); }
-  function adLeft(d){ return d === 0 ? 'Closes today' : d === 1 ? '1 day left' : d + ' days left'; }
-  function adUrg(d){ return d <= 0 ? 'red' : d <= 3 ? 'amber' : d <= 7 ? 'soon' : 'ok'; }
+  function adDays(date, today){
+    var d = String(date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return NaN;
+    var t = Date.parse(d + 'T00:00:00Z'), b = Date.parse(today + 'T00:00:00Z');
+    return (isNaN(t) || isNaN(b)) ? NaN : Math.round((t - b) / 86400000);
+  }
+  function adLeft(d){ return isNaN(d) ? '' : d === 0 ? 'Closes today' : d === 1 ? '1 day left' : d + ' days left'; }
+  function adUrg(d){ return isNaN(d) ? 'ok' : d <= 0 ? 'red' : d <= 3 ? 'amber' : d <= 7 ? 'soon' : 'ok'; }
   function adParse(doc){
     return Array.prototype.slice.call(doc.querySelectorAll('.dl-card')).map(function(el){
       var strong = el.querySelector('strong'), small = el.querySelector('.dl-info small');
@@ -201,7 +206,7 @@ window.AiCoNUpdate = (function(){
     var list = adSheet.querySelector('.ad-list');
     list.innerHTML = '';
     var today = istToday();
-    cards = cards.filter(function(c){ return adDays(c.date, today) >= 0; })
+    cards = cards.filter(function(c){ var d = adDays(c.date, today); return !isNaN(d) && d >= 0; })
                  .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
     if (!cards.length) { list.innerHTML = '<p class="ad-empty">No deadlines listed right now.</p>'; }
     cards.forEach(function(c){

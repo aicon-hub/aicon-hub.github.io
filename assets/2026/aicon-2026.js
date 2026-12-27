@@ -24,11 +24,15 @@ function todayIST(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolka
 function updateDeadlines(){
   var today=todayIST();
   document.querySelectorAll('[data-date]').forEach(function(card){
-    var date=card.getAttribute('data-date');
+    var raw=card.getAttribute('data-date')||'';
+    var date=raw.slice(0,10);
+    var badge=card.querySelector('.dl-badge');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){if(badge)badge.textContent='';return;}
     if(date<today){card.remove();return;}
     var days=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000);
-    var badge=card.querySelector('.dl-badge');
     if(!badge)return;
+    if(isNaN(days)){badge.textContent='';badge.hidden=true;return;}
+    badge.hidden=false;
     badge.textContent=days===0?'Closes today':days===1?'1 day left':days+' days left';
     badge.classList.toggle('soon',days<=3);
   });

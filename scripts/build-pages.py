@@ -235,7 +235,7 @@ def refresh_home():
   deadlines=''
   for x in dates:
    day=x['date'][8:10];month=datetime.fromisoformat(x['date'][:10]).strftime('%b').upper()
-   deadlines+='<a class="dl-card" data-date="'+x['date']+'" href="'+esc(x['href'])+'"><span class="dl-date"><b>'+str(int(day))+'</b><small>'+month+'</small></span><span class="dl-info"><strong>'+esc(x['title'])+'</strong><small>'+esc(x['label'])+': '+day+' '+month+' '+x['date'][:4]+'</small><span class="dl-badge"></span></span></a>'
+   deadlines+='<a class="dl-card" data-date="'+x['date'][:10]+'" href="'+esc(x['href'])+'"><span class="dl-date"><b>'+str(int(day))+'</b><small>'+month+'</small></span><span class="dl-info"><strong>'+esc(x['title'])+'</strong><small>'+esc(x['label'])+': '+day+' '+month+' '+x['date'][:4]+'</small><span class="dl-badge"></span></span></a>'
   home=re.sub(r'<a class="dl-card"[^>]*>.*?</a>','',home,flags=re.S)
   home=home.replace('<div class="dl-row">','<div class="dl-row">'+deadlines,1)
   eventcards=''.join('<a class="event-card" href="'+esc(x['href'])+'"><span class="tag">'+esc(x['tag'])+'</span><h3>'+esc(x['title'])+'</h3><p>'+esc(x['date']+' | '+x['description'])+'</p></a>' for x in events[:4])
@@ -485,7 +485,7 @@ def main():
   if rel.startswith(('ml/','preview-2026/')):continue
   text=page.read_text()
   if 'app-mode.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/assets/2026/app-mode.css?v=20261106app9"/></head>',1)
-  if 'app-mode.js' not in text:text=text.replace('</body>','<script defer src="/assets/2026/app-mode.js?v=20261106app9"></script></body>',1)
+  if 'app-mode.js' not in text:text=text.replace('</body>','<script defer src="/assets/2026/app-mode.js?v=20261227a"></script></body>',1)
   if 'rel="manifest"' not in text:text=text.replace('</head>','<link rel="manifest" href="/manifest.webmanifest"/></head>',1)
   if 'name="theme-color"' not in text:text=text.replace('</head>','<meta name="theme-color" content="#FF6B2C"/></head>',1)
   if "/sw.js" not in text:text=text.replace('</body>','<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})}</script></body>',1)
