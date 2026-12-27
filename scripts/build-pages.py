@@ -178,7 +178,7 @@ def refresh_home():
  _ul=re.search(r'<ul\b[^>]*class=["\x27]posts["\x27][^>]*>(.*?)</ul>',index,re.S)
  items=re.findall(r'<li\b[^>]*>.*?</li>',_ul[1],re.S) if _ul else []
  fmt='li'
- if not items:items,fmt=re.findall(r'<article\b[^>]*class="guide-card"[^>]*>.*?</article>',index,re.S),'card'
+ if not items:items,fmt=re.findall(r'<article\b[^>]*class="(?:guide-card|post-card)"[^>]*>.*?</article>',index,re.S),'card'
  for li in items:
   if fmt=='li':
    am=re.search(r'<a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',li,re.S)
@@ -188,6 +188,26 @@ def refresh_home():
    tag=unescape(re.sub('<[^>]+>','',tagm[1])) if tagm else 'GUIDE'
    smalls=re.findall(r'<small\b[^>]*>(.*?)</small>',li,re.S);summary=unescape(re.sub('<[^>]+>','',smalls[-1])) if smalls else ''
    date,_,desc=summary.partition(' | ')
+   dlm=re.search(r'data-deadlines=(["\x27])(.*?)\1',li,re.S)
+  elif 'class="post-card"' in li:
+   # Newer listing card: media, chip, h3 and p, no date line and no data-deadlines.
+   # The published date comes from the guide itself, and its aicon-deadlines JSON
+   # is read below exactly as for the older card, so its deadline still reaches the panel.
+   am=re.search(r'class="card-link"\s+href=["\x27]([^"\x27]+)["\x27]',li,re.S)
+   if not am:continue
+   fname=am[1].split('/')[-1];href='posts/'+fname
+   h3=re.search(r'<h3[^>]*>(.*?)</h3>',li,re.S)
+   if not h3:continue
+   title=unescape(re.sub('<[^>]+>','',h3[1])).strip()
+   tagm=re.search(r'<span[^>]*class=["\x27]chip["\x27][^>]*>(.*?)</span>',li,re.S)
+   tag=unescape(re.sub('<[^>]+>','',tagm[1])) if tagm else 'GUIDE'
+   pm=re.search(r'</h3>\s*<p[^>]*>(.*?)</p>',li,re.S)
+   desc=unescape(re.sub('<[^>]+>','',pm[1])).strip() if pm else ''
+   date=''
+   gp=Path('posts')/fname
+   if gp.exists():
+    dm=re.search(r'<meta property="article:published_time" content="([^"]+)"',gp.read_text(encoding='utf-8'))
+    if dm: date=dm.group(1)
    dlm=re.search(r'data-deadlines=(["\x27])(.*?)\1',li,re.S)
   else:
    am=re.search(r'<h3><a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',li,re.S)
@@ -205,6 +225,11 @@ def refresh_home():
   if med:
    media=med[0].replace('href="../posts/','href="posts/').replace('src="../assets/','src="assets/')
    media=re.sub(r'href="([^"/:]+\.html)"',r'href="posts/\1"',media)
+  elif fmt=='card' and 'class="post-card"' in li:
+   im=re.search(r'<img\b[^>]*>',li,re.S)
+   if im:
+    img=im[0].replace('src="/assets/','src="assets/').replace('src="../assets/','src="assets/')
+    media='<a class="guide-media" href="'+href+'">'+img+'</a>'
   # These two assets are AiCoN editorial explainers, not official cover art.
   if any(name in media for name in ('eat-right-2026-explainer.png','kile-talent-2026-explainer.png')):media=''
   href='posts/'+fname;row=dict(title=title,href=href,tag=tag,date=date,description=desc,media=media);rows.append(row)
