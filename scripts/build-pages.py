@@ -173,6 +173,7 @@ def refresh_home():
  from zoneinfo import ZoneInfo
  from html import escape as esc
  today=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+ now_iso=datetime.now(ZoneInfo('Asia/Kolkata')).isoformat(timespec='minutes')
  index=(OUT/'posts/index.html').read_text();rows=[];dates=[];events=[]
  _ul=re.search(r'<ul\b[^>]*class=["\x27]posts["\x27][^>]*>(.*?)</ul>',index,re.S)
  items=re.findall(r'<li\b[^>]*>.*?</li>',_ul[1],re.S) if _ul else []
@@ -214,7 +215,13 @@ def refresh_home():
    try:
     for dt in json.loads(gm[1] if gm else unescape(dlm[2])):
      label=dt.get('label','Listed deadline').replace('closes23:45IST','closes 23:45 IST').replace('SFIC institution submission','Seva First institution submission')
-     if dt.get('date','')>=today:dates.append(dict(date=dt['date'],label=label,title=title,href=href))
+     # Closing soon shows only what the reader has to act on. A release date and an
+     # institution-side step are not applicant deadlines, and an entry whose time has
+     # passed today is already gone.
+     if dt.get('kind','applicant')!='applicant':continue
+     if dt.get('date','')<today:continue
+     if len(dt.get('date',''))>10 and dt['date']<now_iso:continue
+     dates.append(dict(date=dt['date'],label=label,title=title,href=href,kind='applicant'))
    except (ValueError,KeyError):pass
  dates.sort(key=lambda x:(x['date'],x['title']));dates=dates[:6]
  home=(OUT/'index.html').read_text()
