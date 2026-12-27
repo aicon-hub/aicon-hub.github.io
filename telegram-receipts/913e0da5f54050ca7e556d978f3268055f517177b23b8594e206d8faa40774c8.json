@@ -1,7 +1,9 @@
 {
   "post_id": "mt-2026-12-28-tall",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52191054930",
-  "message_ids": []
+  "message_ids": [
+    841
+  ]
 }
