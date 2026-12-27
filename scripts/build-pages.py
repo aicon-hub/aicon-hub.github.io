@@ -79,7 +79,7 @@ def transform(text,path):
   text=text.replace('</head>','<meta property="article:published_time" content="'+ldp.group(1)+'"/>\n</head>',1)
  if image:
   for n in ['og:image','twitter:image']:text=setmeta(text,n,image)
- if 'assets/2026/' not in text and 'assets/theme.js' not in text:text=text.replace('</head>','<script defer src="../assets/theme.js?v=20261008share1"></script></head>',1)
+ if 'assets/2026/' not in text and 'assets/theme.js' not in text:text=text.replace('</head>','<script defer src="../assets/theme.js?v=20261227toc1"></script></head>',1)
  if 'assets/2026/' not in text and 'assets/theme.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="../assets/theme.css?v=20261008share1"/></head>',1)
  if path.startswith('posts/') and 'aicon-engage' not in text and not path.endswith(('index.html','about-aicon.html')) and 'template' not in path.lower():
   sn=engagement_snippet()
@@ -393,7 +393,7 @@ def main():
   text=re.sub(r'(assets/(?:theme|style|article|home)\.(?:css|js))(?:\?[^\"\'<>\s]*)?',r'\1?v=20261021dates1',text)
   text=re.sub(r'<script\b[^>]*src=[\"\'][^\"\']*assets/theme.js[^\"\']*[\"\'][^>]*></script>', '', text, flags=re.I)
   prefix='assets/' if page.parent==OUT else '../assets/'
-  text=text.replace('<head>','<head><script src=\"'+prefix+'theme.js?v=20261021dates1\"></script>',1)
+  text=text.replace('<head>','<head><script src=\"'+prefix+'theme.js?v=20261227toc1\"></script>',1)
   text=text.replace('</head>','<link rel="stylesheet" href="'+prefix+'cinema.css?v=20261021dates1"/><script defer src="'+prefix+'cinema.js?v=20261021dates1"></script></head>',1) if 'cinema.css' not in text else text
   text=re.sub(r'<script\b[^>]*src=["\x27][^"\x27]*assets/avatar-loader\.js[^"\x27]*["\x27][^>]*></script>','',text)
   text=text.replace('</body>','<script defer src="'+prefix+'avatar-loader.js?v=20261021dates1"></script></body>',1)
@@ -547,7 +547,7 @@ def main():
    text=text.replace('href="about-aicon.html"','href="/posts/about-aicon.html"')
    text=re.sub(r'(<a\b[^>]*href=)"index.html"(>Posts</a>)',r'\1"/posts/index.html"\2',text)
   if '<head' not in text or 'http-equiv="refresh"' in text:continue
-  text=re.sub(r'(assets/(?:2026/)?theme\.js)(?:\?[^"\x27<>\s]*)?',r'\1?v=20261114r1',text)
+  text=re.sub(r'(assets/(?:2026/)?theme\.js)(?:\?[^"\x27<>\s]*)?',r'\1?v=20261227toc1',text)
   text=text.replace('</head>','<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script></head>',1)
   text=text.replace('</head>','<link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/></head>',1)
   page.write_text(text)
