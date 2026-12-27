@@ -4,7 +4,9 @@
     python3 scripts/check_publish.py posts/<slug>.html [--government] [--malayalam]
 
 Reports each item as OK or MISSING. It checks the page and its listing entry;
-it does not judge the facts inside the post.
+it does not judge the facts inside the post. The first line names the kind of
+post it decided this was, because the government disclaimer is required only on
+government posts.
 """
 import re
 import struct
@@ -23,7 +25,7 @@ def png_size(path):
     return struct.unpack('>II', head[16:24])
 
 
-def poster_findings(poster_dir, notes_path):
+def poster_findings(poster_dir, notes_path, kind='general'):
     """Check the two posters a package must carry.
 
     The artwork itself still needs an eye: this checks the files, their exact
@@ -42,7 +44,10 @@ def poster_findings(poster_dir, notes_path):
     out.append(('official image declared', official, 'notes must name the official mark or notice used'))
     facts = [ln for ln in text.splitlines() if ln.strip().startswith(('-', '*')) and re.search(r'\d', ln)]
     out.append(('status poster facts declared', len(facts) >= 3, f'{len(facts)} fact line(s) with a number, need 3'))
-    out.append(('disclaimer declared', 'not a government publication' in text or 'disclaimer' in text.lower(), 'notes must say the disclaimer is on the posters'))
+    if kind == 'government':
+        out.append(('disclaimer declared', 'not a government publication' in text or 'disclaimer' in text.lower(), 'notes must say the disclaimer is on the posters'))
+    else:
+        out.append(('disclaimer declared', True, 'not required: general post'))
     return out
 
 
@@ -111,6 +116,26 @@ def head_findings(raw):
                 'og:image is not a figure on this page' if og else 'no og:image'))
     return out
 
+GOV_LINK = re.compile(r'href="https?://[^"]*\.(?:gov\.in|nic\.in)(?:[/"]|$)', re.I)
+
+
+def post_kind(raw, flags):
+    """Decide whether this is a government post, and say what decided it.
+
+    A government post needs the "not a government publication" line. A general
+    post (a product, an app, a tool) must not be failed for lacking it.
+    """
+    if '--government' in flags:
+        return 'government', '--government flag'
+    if 'lang="ml"' in raw:
+        return 'government', 'Malayalam body present'
+    if re.search(r'data-categories="[^"]*government', raw):
+        return 'government', 'listed under government in its card categories'
+    m = GOV_LINK.search(raw)
+    if m:
+        return 'government', 'links to an official government domain'
+    return 'general', 'no government flag, Malayalam body, government category or government domain link'
+
 def main(argv):
     if not argv:
         print(__doc__)
@@ -141,7 +166,18 @@ def main(argv):
     add('twitter:card', bool(card and card.group(1) == 'summary_large_image'), card.group(1) if card else 'missing')
     add('description meta', 'name="description" content="' in raw)
     add('JSON-LD Article', '"@type": "Article"' in raw or '"@type":"Article"' in raw)
-    add('disclaimer line', 'not a government publication' in raw)
+    kind, reason = post_kind(raw, flags)
+    print('Post kind: ' + kind + ' (' + reason + ')')
+    if kind == 'government' and reason != '--government flag':
+        print('Review note: the government kind rests on ' + reason + ', not on an explicit flag. '
+              'Check that this really is a government notice before relying on the line requirement.')
+    elif kind == 'general':
+        print('Review note: no government signal found. A government notice that cites no official domain '
+              'would be read as general here.')
+    if kind == 'government':
+        add('disclaimer line', 'not a government publication' in raw)
+    else:
+        add('disclaimer line', True, 'not required: ' + kind + ' post')
     has_ml = 'lang="ml"' in raw
     has_toggle = 'lang-toggle' in raw
     if '--malayalam' in flags:
@@ -158,7 +194,7 @@ def main(argv):
     fd_count = raw.count('class="fd-footer"')
     add('footer renders once', fd_count <= 1, f'{fd_count} Funded Abroad footer divs in the source')
     if poster_dir:
-        for name, ok, detail in poster_findings(poster_dir, notes):
+        for name, ok, detail in poster_findings(poster_dir, notes, kind):
             add(name, ok, detail if not ok else '')
 
     bad = 0
