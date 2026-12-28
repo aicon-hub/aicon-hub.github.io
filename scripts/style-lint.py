@@ -130,7 +130,8 @@ def lint(path):
             matched = text[m.start():m.end()]
             proper = bool(re.search(r'[A-Z][a-z]+\s+' + re.escape(matched), around)) or (
                 len(matched.split()) > 1 and matched == matched.title())
-            if '@' in token or '/' in token or '@' in around or '/' in around or proper:
+            inside_capitalised = text[m.start()].isupper() and len(matched) > len(word)
+            if '@' in token or '/' in token or '@' in around or '/' in around or proper or inside_capitalised:
                 # A company's programme name, its email address and its URL are not style.
                 continue
             fails.append((word, 'word', fix, sentence_around(text, m.start(), m.end())))
