@@ -1,7 +1,9 @@
 {
   "post_id": "whatsapp-oldiphone-square-1930",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52309494308",
-  "message_ids": []
+  "message_ids": [
+    873
+  ]
 }
