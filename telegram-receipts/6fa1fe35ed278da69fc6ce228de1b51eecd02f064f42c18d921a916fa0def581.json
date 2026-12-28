@@ -1,7 +1,9 @@
 {
   "post_id": "ws-2026-12-28-text",
   "article_url": "https://aicon-hub.github.io/posts/whatsapp-scheduled-messages-send-later-10-minutes-14-days-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52198218877",
-  "message_ids": []
+  "message_ids": [
+    842
+  ]
 }
