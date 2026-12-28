@@ -1,7 +1,9 @@
 {
   "post_id": "nano-banana-3-square-1000",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52226919185",
-  "message_ids": []
+  "message_ids": [
+    853
+  ]
 }
