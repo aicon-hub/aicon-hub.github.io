@@ -1,7 +1,9 @@
 {
   "post_id": "sim-binding-text-1100",
   "article_url": "https://aicon-hub.github.io/posts/sim-binding-messaging-apps-1-january-2027-account-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52236391571",
-  "message_ids": []
+  "message_ids": [
+    854
+  ]
 }
