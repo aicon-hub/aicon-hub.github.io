@@ -1,7 +1,9 @@
 {
   "post_id": "android-scam-square-1300",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52251551428",
-  "message_ids": []
+  "message_ids": [
+    861
+  ]
 }
