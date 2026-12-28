@@ -248,7 +248,12 @@ def refresh_home():
      if len(dt.get('date',''))>10 and dt['date']<now_iso:continue
      dates.append(dict(date=dt['date'],label=label,title=title,href=href,kind='applicant'))
    except (ValueError,KeyError):pass
- dates.sort(key=lambda x:(x['date'],x['title']));dates=dates[:6]
+ dates.sort(key=lambda x:(x['date'],x['title']))
+ # Six is the floor. Anything closing within three days shows on top of that, so a
+ # deadline three days out is never pushed off the panel by a crowd of later ones.
+ _limit=datetime.fromisoformat(today).date().toordinal()+3
+ _inside=sum(1 for x in dates if datetime.fromisoformat(x['date'][:10]).date().toordinal()<=_limit)
+ dates=dates[:max(6,_inside)]
  home=(OUT/'index.html').read_text()
  if 'assets/2026/' in home:
   cards=''.join('<article class="guide-card">'+x.get('media','')+'<div class="guide-body"><div class="guide-meta"><span class="tag">'+esc(x['tag'])+'</span><small>'+esc(x['date'])+'</small></div><h3><a href="'+esc(x['href'])+'">'+esc(x['title'])+'</a></h3><p>'+esc(x['description'])+'</p><a class="read-link" href="'+esc(x['href'])+'">Read guide</a></div></article>' for x in rows[:6])
