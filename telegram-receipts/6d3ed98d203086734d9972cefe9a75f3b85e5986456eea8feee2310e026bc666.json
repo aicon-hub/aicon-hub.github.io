@@ -1,7 +1,9 @@
 {
   "post_id": "notepad-paint-square-1830",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52299970598",
-  "message_ids": []
+  "message_ids": [
+    871
+  ]
 }
