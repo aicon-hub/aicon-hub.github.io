@@ -1,7 +1,9 @@
 {
   "post_id": "workspace-drops-square-1500",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52270836794",
-  "message_ids": []
+  "message_ids": [
+    865
+  ]
 }
