@@ -1,7 +1,9 @@
 {
   "post_id": "nano-banana-3-text-1000",
   "article_url": "https://aicon-hub.github.io/posts/nano-banana-3-gemini-free-image-editing-object-layers-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52226877410",
-  "message_ids": []
+  "message_ids": [
+    852
+  ]
 }
