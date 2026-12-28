@@ -42,20 +42,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PYCODE'
-          import os,json,sys,hashlib,html,re,urllib.request,urllib.error,datetime,base64
+          import os,json,sys,hashlib,html,re,time,urllib.request,urllib.error,datetime,base64
           
-          def request(url,payload=None,headers=None):
-              req=urllib.request.Request(url,data=None if payload is None else json.dumps(payload).encode(),headers={'Content-Type':'application/json',**(headers or {})},method=('PUT' if headers and payload is not None else None))
-              try:
-                  with urllib.request.urlopen(req,timeout=40) as r:return json.load(r)
-              except urllib.error.HTTPError as e:
-                  detail=''
-                  try:detail=e.read().decode()[:160]
-                  except Exception:detail=''
-                  raise RuntimeError('Remote HTTP error '+str(e.code)+' '+detail) from None
-              except Exception:raise RuntimeError('Transport outcome uncertain; reconcile before retry') from None
+          def request(url,payload=None,headers=None,stage='request',retry=False):
+              # stage names the call that failed so the log says where the run stopped.
+              # retry is for read-only calls only: three attempts, 1s then 3s apart.
+              # A 4xx answer is definitive, so only transport failures, 5xx and 429 repeat.
+              delays=[1,3] if retry else []
+              attempt=0
+              while True:
+                  req=urllib.request.Request(url,data=None if payload is None else json.dumps(payload).encode(),headers={'Content-Type':'application/json',**(headers or {})},method=('PUT' if headers and payload is not None else None))
+                  try:
+                      with urllib.request.urlopen(req,timeout=40) as r:return json.load(r)
+                  except urllib.error.HTTPError as e:
+                      detail=''
+                      try:detail=e.read().decode()[:160]
+                      except Exception:detail=''
+                      if attempt<len(delays) and (e.code>=500 or e.code==429):
+                          time.sleep(delays[attempt]);attempt+=1;continue
+                      raise RuntimeError('Remote HTTP error '+str(e.code)+' at '+stage+' '+detail) from None
+                  except Exception:
+                      if attempt<len(delays):
+                          time.sleep(delays[attempt]);attempt+=1;continue
+                      raise RuntimeError('Transport outcome uncertain at '+stage+'; reconcile before retry') from None
           
-          def tg(method,data):
+          def tg(method,data,retry=False):
               media_upload=method=='editMessageMedia' and data.get('media',{}).get('media')=='attach://poster'
               if (method=='sendPhoto' and data.get('photo')=='upload') or media_upload:
                   raw=base64.b64decode(json.load(open(os.environ['GITHUB_EVENT_PATH']))['inputs']['photo_base64'],validate=True)
@@ -69,10 +80,10 @@ jobs:
                   req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'+method,data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
                   try:
                       with urllib.request.urlopen(req,timeout=40) as r: reply=json.load(r)
-                  except Exception:raise RuntimeError('Photo transport uncertain; inspect before retry') from None
+                  except Exception:raise RuntimeError('Photo transport uncertain at '+method+'; inspect before retry') from None
                   if not reply.get('ok'):raise RuntimeError('Telegram rejected poster')
                   return reply['result']
-              reply=request('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'+method,data)
+              reply=request('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'+method,data,stage=method,retry=retry)
               if not reply.get('ok'):raise RuntimeError('Telegram rejected request')
               return reply['result']
           
@@ -109,11 +120,11 @@ jobs:
               return [('editMessageCaption',{'message_id':int(mid),'caption':formatted(text),'parse_mode':'HTML'})]
 
           def verify():
-              me=tg('getMe',{})
+              me=tg('getMe',{},retry=True)
               if me.get('username','').lower()!='aiconate_bot':raise RuntimeError('Unexpected bot identity')
-              chat=tg('getChat',{'chat_id':'@AiCoN4tech'})
+              chat=tg('getChat',{'chat_id':'@AiCoN4tech'},retry=True)
               if chat.get('type')!='channel' or chat.get('username','').lower()!='aicon4tech':raise RuntimeError('Unexpected channel identity')
-              member=tg('getChatMember',{'chat_id':chat['id'],'user_id':me['id']})
+              member=tg('getChatMember',{'chat_id':chat['id'],'user_id':me['id']},retry=True)
               if member.get('status')!='administrator' or not member.get('can_post_messages'):raise RuntimeError('Bot lacks posting permission')
               verify.member=member
               return chat['id']
@@ -153,14 +164,14 @@ jobs:
                   try:
                       with urllib.request.urlopen(article,timeout=30) as r:
                           if r.status!=200:raise RuntimeError('Article not live')
-                  except Exception:raise RuntimeError('Article availability check failed') from None
+                  except Exception:raise RuntimeError('Article availability check failed at article_url') from None
               else:article='none'
               chat_id=verify()
               key=hashlib.sha256((('edit:'+post_id) if mode=='edit' else post_id).encode()).hexdigest()
               url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/telegram-receipts/'+key+'.json'
               headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'}
               existing=None
-              try:existing=request(url,headers=headers)
+              try:existing=request(url,headers=headers,stage='receipt read',retry=True)
               except RuntimeError as e:
                   if not str(e).startswith('Remote HTTP error 404'):raise
               if existing:
@@ -172,7 +183,7 @@ jobs:
                   nonlocal sha
                   body={'message':'Record Telegram publishing state','content':base64.b64encode((json.dumps(state,indent=2)+'\n').encode()).decode(),'branch':'main'}
                   if sha:body['sha']=sha
-                  sha=request(url,body,headers)['content']['sha']
+                  sha=request(url,body,headers,stage='receipt save')['content']['sha']
               save() # Durable claim BEFORE effect. Failure prevents sending.
               for method,payload in steps:
                   result=tg(method,{'chat_id':chat_id,**payload})

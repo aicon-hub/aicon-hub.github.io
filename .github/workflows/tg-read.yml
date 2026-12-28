@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - name: Chain next long-poll while the group is active
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
