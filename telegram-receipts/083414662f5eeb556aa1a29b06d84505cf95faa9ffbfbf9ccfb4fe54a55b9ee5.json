@@ -1,7 +1,9 @@
 {
   "post_id": "csss27-square-1600",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52277155004",
-  "message_ids": []
+  "message_ids": [
+    867
+  ]
 }
