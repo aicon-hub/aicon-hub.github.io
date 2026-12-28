@@ -1,7 +1,9 @@
 {
   "post_id": "win-2026-12-28-text",
   "article_url": "https://aicon-hub.github.io/posts/windows-11-december-2026-update-kb5135566-new-search-run-dialog-bluetooth-fix.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52213354902",
-  "message_ids": []
+  "message_ids": [
+    846
+  ]
 }
