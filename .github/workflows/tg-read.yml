@@ -72,6 +72,8 @@ jobs:
             fi
             if timeout 20s gh run cancel "$id" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               echo "cancelled stuck run $id"
+            elif timeout 20s gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/force-cancel" >/dev/null 2>&1; then
+              echo "force-cancelled stuck run $id"
             else
               echo "could not cancel stuck run $id"
             fi
