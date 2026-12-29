@@ -13,15 +13,22 @@ State found on main, 29 December 2026:
   every `aicon-deadlines` block in `posts/`: every entry either carries a kind or reads as
   an applicant action, and the two heuristic hits are genuine applicant steps (documents to
   the institution, a scholarship listing). No entry needs retagging today.
-- The live panel data is the real defect: `assets/2026/deadlines-data.json` ships five rows,
-  four of them expired in October, and they are removed only in the browser by
-  `assets/2026/deadlines.js`. A reader with scripts off, or a crawler, sees expired deadlines
-  in the panel. The build already skips expired dates when it collects them, so the file is
-  stale from an older build rather than wrong logic.
+- Correction, 29 December: the live panel is not stale. The live
+  `assets/2026/deadlines-data.json` carries 25 rows, every one still open, and the homepage
+  serves the same 25. What is stale is a committed copy at `assets/2026/deadlines-data.json`
+  that nothing reads: the build writes only into `_site/`. That copy is deleted here so it
+  cannot mislead the next person, as it misled me.
 
-Proposed fix for review: make the build write only rows that are still open on the build
-date, and add a check to `check_deadline_conflicts.py` that fails when the data file carries
-a date before the build date. That closes the gap without changing how entries are collected.
+What this item actually needed, then, is a guard rather than a repair:
+
+- `scripts/check_closing_soon.py` fails when a row on the panel is not an applicant deadline
+  or is already expired. It reads the built data and says so when there is no build, so it
+  can run before a push without a build step. Run against today's build: 25 rows, 0 problems.
+
+The five dates the audit named are all excluded from the panel now, checked one by one:
+Koya renewal (the 28 December forwarding date is no longer an entry, the student window to
+15 January is), JEE Main city intimation slip (kind release), ICTS referee deadline and ICAR
+institute verification and NMMS state verification (kind institution).
 
 ## Still to come in batch 1
 
