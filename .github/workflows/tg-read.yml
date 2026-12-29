@@ -51,6 +51,7 @@ jobs:
             echo "another reader run is reading; a queued run behind it is just waiting its turn"
             exit 0
           fi
+          stale=""
           printf '%s\n' "$others" | while read -r id status created; do
             [ -n "$id" ] || continue
             case "$status" in
@@ -59,14 +60,20 @@ jobs:
             esac
             age=$(( now - $(date -u -d "$created" +%s) ))
             echo "queued run $id status=$status created $created (${age}s ago)"
-            if [ "$age" -ge 600 ]; then
+            [ "$age" -ge 600 ] || continue
+            if [ -z "$stale" ]; then
+              stale="$id"
               echo "queued run $id has been waiting ${age}s; replacing it"
               if timeout 20s gh workflow run tg-read.yml --repo "$GITHUB_REPOSITORY" --ref main; then
                 echo "dispatched a replacement for $id"
               else
                 echo "replacement dispatch failed for $id"
               fi
-              break
+            fi
+            if timeout 20s gh run cancel "$id" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "cancelled stuck run $id"
+            else
+              echo "could not cancel stuck run $id"
             fi
           done
           echo "queue check done"
