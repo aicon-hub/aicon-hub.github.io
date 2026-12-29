@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en-IN"><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y0GM7VRQNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y0GM7VRQNW');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M235QTGB');</script>
+<!-- End Google Tag Manager -->
+<script src="../assets/2026/theme.js?v=20261114r1"></script>
+
+
+
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Kdenlive 26.12 fixes two holes that open with a project file, and makes music duck under your voice | AiCoN</title>
+<meta name="description" content="Kdenlive 26.12.0 fixes two vulnerabilities that trigger when you open a project file, and adds audio ducking that lowers your music under narration. What changed, what is Linux only, and what to do before you upgrade."/>
+<link rel="canonical" href="https://aicon-hub.github.io/posts/kdenlive-26-12-release-project-file-security-auto-duck-guide.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="AiCoN"/>
+<meta property="og:title" content="Kdenlive 26.12 fixes two holes that open with a project file, and makes music duck under your voice"/>
+<meta property="og:description" content="Kdenlive 26.12.0 fixes two vulnerabilities that trigger when you open a project file, and adds audio ducking that lowers your music under narration. What changed, what is Linux only, and what to do before you upgrade."/>
+<meta property="og:url" content="https://aicon-hub.github.io/posts/kdenlive-26-12-release-project-file-security-auto-duck-guide.html"/>
+<meta property="og:image" content="https://aicon-hub.github.io/assets/kd/01-notes.png"/>
+<meta property="og:image:alt" content="Kdenlive 26.12.0 release announcement from kdenlive.org"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Kdenlive 26.12 fixes two holes that open with a project file, and makes music duck under your voice"/>
+<meta name="twitter:description" content="Kdenlive 26.12.0 fixes two vulnerabilities that trigger when you open a project file, and adds audio ducking that lowers your music under narration. What changed, what is Linux only, and what to do before you upgrade."/>
+<meta name="twitter:image" content="https://aicon-hub.github.io/assets/kd/01-notes.png"/>
+<meta property="article:published_time" content="2026-12-29"/>
+<meta property="article:modified_time" content="2026-12-29"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kdenlive 26.12 fixes two holes that open with a project file, and makes music duck under your voice", "description": "Kdenlive 26.12.0 fixes two vulnerabilities that trigger when you open a project file, and adds audio ducking that lowers your music under narration. What changed, what is Linux only, and what to do before you upgrade.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en-IN", "mainEntityOfPage": "https://aicon-hub.github.io/posts/kdenlive-26-12-release-project-file-security-auto-duck-guide.html", "author": {"@type": "Organization", "name": "AiCoN"}, "publisher": {"@type": "Organization", "name": "AiCoN"}, "image": "https://aicon-hub.github.io/assets/kd/01-notes.png"}</script>
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+
+<link href="../assets/2026/aicon-2026.css?v=20261105tiles1" rel="stylesheet"/>
+<script defer src="../assets/2026/aicon-2026.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/2026/authors.css?v=20261105authors1"/><link rel="stylesheet" href="/assets/2026/app-mode.css?v=20261106app9"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#FF6B2C"/><link rel="stylesheet" href="/assets/2026/app-promo.css?v=20261106promo1"/><script>(function(){try{var q=location.search,ua=navigator.userAgent||"";var inApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]preview-app=1/.test(q)||!!(window.AiCoNNativeBridge&&window.AiCoNNativeBridge.getVersion);var dis=false;try{dis=localStorage.getItem("aicon-app-promo-dismissed")==="1";}catch(e){}if(!inApp&&!dis&&(/Android/i.test(ua)||/[?&]promo=1/.test(q)))document.documentElement.classList.add("app-promo-on");}catch(e){}})();</script><link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header"><div class="shell header-row"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav id="mainnav" aria-label="Main"><a href="/funded/">Funded Abroad</a><a href="../posts/index.html">Guides</a><a href="../index.html#explore">Topics</a><a href="../index.html#closing">Deadlines</a><a href="https://aicon-hub.github.io/posts/about-aicon.html">About</a><button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button><a class="button primary nav-cta" href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">Join WhatsApp</a></nav></div></header>
+<main class="wrap">
+<article class="post"><span class="chip">KDENLIVE</span><h1>Kdenlive 26.12 fixes two holes that open with a project file, and makes music duck under your voice</h1>
+<p class="meta">By <a class="byline-link" href="../authors/muhammed-salman.html">Muhammed Salman</a> | Published 29 December 2026 | Sources checked 29 December 2026</p>
+
+<p class="lead">The free video editor Kdenlive shipped its last release of the year on 15 December, and one line in the release notes matters more than the feature list. Version 26.12.0 fixes two security problems that both trigger when you open a project file, with data loss or arbitrary code execution as the possible result. If you have ever opened a .kdenlive file that someone else sent you, a collaboration, a template, a file from a group chat, update before you open the next one. The release also adds audio ducking, which turns your background music down automatically whenever someone is speaking.</p>
+
+<figure>
+  <img src="../assets/kd/01-notes.png" alt="Kdenlive 26.12.0 release announcement dated 15 December 2026, with the paragraph about 32 crashes fixed and two security issues">
+  <figcaption>The release announcement, including the two security fixes. <a href="https://kdenlive.org/news/releases/26.12.0/">Source</a>: kdenlive.org, 15 December 2026, read 29 December 2026.</figcaption>
+</figure>
+
+<div class="checked">
+  <h2>What AiCoN checked</h2>
+  <ul>
+    <li>The release announcement and changelog on kdenlive.org, read 29 December 2026: the 15 December date, the two security fixes and what triggers them, the crash count, Auto Duck, the multicam change, the project bin changes and the relative-path refactor.</li>
+    <li>The changelog entry that follows the Auto Duck announcement, which says the transition has to sit on the track whose volume should change. That is the difference between the feature working and appearing to do nothing, so it is in the article.</li>
+    <li>What was not done: no project was opened, no video was edited and no version was installed for this piece. Every claim here is from the release notes, and the article says where a feature is limited by platform.</li>
+  </ul>
+</div>
+
+<h2>Why the security line is the reason to update</h2>
+
+<p>The notes say both vulnerabilities happened when opening malicious project files and could lead to data loss or arbitrary code execution, and credit the report and fix to Acts 1631. Project files are the one kind of file a video editor is built to trust, and they travel: a friend sends a template, a client sends a cut, a channel shares a preset project. An editor that opens those files is running whatever the file says. There is no workaround in the notes, no setting to turn off, and no way to inspect a project file before opening it. The fix is the update.</p>
+
+<p>Two practical notes. Back up the projects you care about before you upgrade, because this is a point-zero release and its own changelog already lists follow-up fixes. And if you work across machines, the notes say project and title files now always use relative paths, which is good for portability but changes where a project expects to find its footage. Open one test project first, not the edit you are being paid for.</p>
+
+<h2>Auto Duck, and the catch in the changelog</h2>
+
+<p>Audio ducking is the thing every explainer video needs and most editors do by hand: the music sits low while you talk and comes back up when you stop. Kdenlive now does it. The release calls it an initial implementation, which is the honest word for it, and the changelog carries the detail that matters: the transition has to be set on the track that needs its volume adjusted. Put it on the wrong track and the effect looks broken.</p>
+
+<figure>
+  <img src="../assets/kd/02-autoduck.png" alt="Kdenlive timeline showing the Auto Duck effect applied to an audio track under a narration clip">
+  <figcaption>Auto Duck on the timeline, from the release notes. <a href="https://kdenlive.org/news/releases/26.12.0/">Source</a>: kdenlive.org, 15 December 2026.</figcaption>
+</figure>
+
+<h2>What else a working editor will notice</h2>
+
+<p>Thirty-two crashes are fixed, and the timeline work is the bulk of it: clip grouping, mixes, ripple editing, clip insertion, resizing, subtitles and undo, all of which the notes describe as preventing wrong clip positions and broken group relationships when several edits land together. That is not a feature you can see, and it is the kind of fix that decides whether an afternoon is wasted.</p>
+
+<p>Three smaller changes are worth knowing. The multicam tool no longer stops at nine video frames, so a shoot with more cameras fits in one view. The project bin now has a frame-rate column, which is the fastest way to spot the clip that will not match the timeline. And a session lock file now stops two people on a shared drive from quietly overwriting each other, which matters for anyone editing off a NAS or a shared office folder.</p>
+
+<figure>
+  <img src="../assets/kd/03-bin.png" alt="Kdenlive project bin showing a frame rate column beside the clip list">
+  <figcaption>The new frame-rate column in the project bin. <a href="https://kdenlive.org/news/releases/26.12.0/">Source</a>: kdenlive.org, 15 December 2026.</figcaption>
+</figure>
+
+<p>Time remapping now interpolates between keyframes instead of stepping, so slow motion is smoother, and the release adds the avfilter and frei0r high quality 3D denoiser, which is the one to reach for on phone footage shot in low light. Both are the sort of change that only matters if you already use the effect, but if you do, it is a real improvement.</p>
+
+<h2>What is Linux only, and what to ignore</h2>
+
+<p>The new ShaderToy effect is available on Linux only, so Windows and macOS users can skip that part of the notes. The KDE Connect render-to-phone fix and the interface scaling work apply everywhere. Interface scaling on low-resolution screens is worth a mention for anyone editing on a 1366x768 laptop, which is a large share of the laptops in India: the notes say scaling was improved and the effects description panel was shortened, which is space back on the timeline.</p>
+
+<figure>
+  <img src="../assets/kd/04-shader.png" alt="ShaderToy effect interface inside Kdenlive, marked as available on Linux only">
+  <figcaption>The ShaderToy effect, Linux only. <a href="https://kdenlive.org/news/releases/26.12.0/">Source</a>: kdenlive.org, 15 December 2026.</figcaption>
+</figure>
+
+<h2>How to get it</h2>
+
+<p>Kdenlive is free and open source, and the release is on kdenlive.org for Windows, macOS and Linux, including AppImage and Flatpak builds for Linux. Check which version you are running from the About dialog before you download, because a build that came from a distribution repository can lag the release by weeks. If your copy came from a Linux distribution, the safest route is the distribution's own update rather than a second copy installed beside it.</p>
+
+<h2>Sources</h2>
+<p>Kdenlive 26.12.0 released, kdenlive.org, 15 December 2026: <a href="https://kdenlive.org/news/releases/26.12.0/">kdenlive.org/news/releases/26.12.0</a>. Read 29 December 2026. All screenshots in this article are from that page.</p>
+</article>
+
+<div class="aicon-engage" id="aicon-engage">
+<button type="button" class="aicon-like" id="aicon-like" aria-pressed="false" aria-label="Like this guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> <span id="aicon-like-count"></span></button>
+<a class="aicon-discuss" href="https://t.me/aiconictalks" target="_blank" rel="noopener">Discuss on Telegram</a>
+</div>
+<style>.aicon-engage{display:flex;gap:10px;align-items:center;margin:28px 0;flex-wrap:wrap}.aicon-like{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#c2410c;font:inherit;cursor:pointer}.aicon-like[aria-pressed="true"]{background:#ea580c;border-color:#ea580c;color:#fff}.aicon-discuss{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#ea580c;color:#fff;text-decoration:none;font:inherit}.aicon-discuss:hover{background:#c2410c}@media (prefers-color-scheme:dark){.aicon-like{background:#181818;border-color:#333;color:#fb923c}.aicon-like[aria-pressed="true"]{background:#ea580c;color:#fff;border-color:#ea580c}}</style>
+<script>(function(){var API="https://aicon-likes.aicon4tech.workers.dev";var slug=location.pathname.split("/").pop().replace(/\.html$/,"");if(!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))return;var btn=document.getElementById("aicon-like"),out=document.getElementById("aicon-like-count");if(!btn||!out)return;var key="aicon-liked:"+slug,liked=false;try{liked=localStorage.getItem(key)==="1"}catch(e){}
+function paint(n){out.textContent=n==null?"":String(n);btn.setAttribute("aria-pressed",liked?"true":"false")}
+paint(null);
+fetch(API+"/api/likes?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){paint(typeof j.count==="number"?j.count:0)}).catch(function(){});
+btn.addEventListener("click",function(){var cur=parseInt(out.textContent||"0",10)||0;liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(Math.max(0,cur+(liked?1:-1)));
+fetch(API+(liked?"/api/like":"/api/unlike"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(j){if(typeof j.count==="number")paint(j.count)}).catch(function(){liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(cur)})});})();</script>
+<footer class="site-footer" id="contact"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><p>Your Trusted Tech Companion.<br/>Every guide shows what we checked, and what we could not confirm.</p></div><div><h3>Explore</h3><ul><li><a href="../posts/index.html">All guides</a></li><li><a href="../index.html#explore">Topics</a></li><li><a href="../index.html#closing">Deadlines</a></li></ul></div><div><h3>AiCoN</h3><ul><li><a href="https://aicon-hub.github.io/posts/about-aicon.html">About AiCoN</a></li><li><a href="../index.html#checks">How we check</a></li><li><a href="mailto:aicon4tech@gmail.com">Contact</a></li><li><a href="https://github.com/aicon-hub/aicon-hub.github.io/releases">Get the app</a></li><li><a href="../authors/">Authors</a></li><li><a href="../write/">Write for AiCoN</a></li></ul></div><div><h3>Follow</h3><ul><li><a href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">WhatsApp channel</a></li><li><a href="https://t.me/AiCoN4tech">Telegram</a></li><li><a href="https://icon4tech.blogspot.com">Blog (older posts)</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 AiCoN</small><div class="footer-mail"><a href="mailto:aicon4tech@proton.me">aicon4tech@proton.me</a><a href="mailto:aicon4tech@gmail.com">aicon4tech@gmail.com</a></div><a class="to-top" href="#" data-to-top>Back to top ↑</a></div></div><div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer><script defer src="/assets/2026/app-mode.js?v=20261106app9"></script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})}</script></body></html>
