@@ -3,6 +3,8 @@ name: Telegram reader watchdog
 # The reader chains itself: each run dispatches its successor at the end.
 # If a run is cancelled or fails before that step, the chain dies and only the
 # unreliable */5 cron remains. This watchdog revives the chain in that case.
+# It also replaces a run that GitHub leaves queued for more than ten minutes.
+# A duplicate reader run resumes from the same offset, so replacing is safe.
 
 on:
   workflow_run:
@@ -56,9 +58,15 @@ jobs:
           else
             latest=$(gh api "$api" --jq '.workflow_runs[0].id')
             created=$(gh api "$api" --jq '.workflow_runs[0].created_at')
+            status=$(gh api "$api" --jq '.workflow_runs[0].status')
             age=$(( $(date -u +%s) - $(date -u -d "$created" +%s) ))
-            echo "newest run $latest created $created (${age}s ago)"
-            if [ "$age" -lt 900 ]; then
+            echo "newest run $latest status=$status created $created (${age}s ago)"
+            if { [ "$status" = "queued" ] || [ "$status" = "pending" ]; } && [ "$age" -ge 600 ]; then
+              # GitHub sometimes leaves a dispatched run waiting for a runner for 20+
+              # minutes. Dispatching a replacement cancels this pending run, and a
+              # duplicate reader is harmless because it resumes from the same offset.
+              echo "newest run has been waiting ${age}s; replacing it"
+            elif [ "$age" -lt 900 ]; then
               echo "chain looks alive; nothing to do"
               exit 0
             fi
