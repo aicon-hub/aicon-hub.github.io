@@ -1,7 +1,9 @@
 {
   "post_id": "jio-annual-square-1500",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52492256319",
-  "message_ids": []
+  "message_ids": [
+    899
+  ]
 }
