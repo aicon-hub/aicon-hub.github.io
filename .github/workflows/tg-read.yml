@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
-          api="repos/$GITHUB_REPOSITORY/actions/workflows/tg-read.yml/runs?per_page=5"
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/tg-read.yml/runs?per_page=20"
           now=$(date -u +%s)
           listing=$(gh api "$api" --jq '.workflow_runs[] | "\(.id) \(.status) \(.created_at)"') || {
             echo "queue check could not read the run list; leaving the queue alone"
