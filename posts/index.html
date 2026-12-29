@@ -24,6 +24,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/2026/aicon-2026.css?v=20261106nodash" rel="stylesheet"/>
+<style id="posts-filter-stack">
+/* Posts index only. The category bar and its search box keep the z-index from when the bar was sticky, which let them paint over the sticky site header once they scrolled up under it. Put the bar under the header. */
+body .filter-bar{z-index:1}
+</style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
