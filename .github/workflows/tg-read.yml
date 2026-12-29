@@ -42,9 +42,17 @@ jobs:
           set -u
           api="repos/$GITHUB_REPOSITORY/actions/workflows/tg-read.yml/runs?per_page=5"
           now=$(date -u +%s)
-          gh api "$api" --jq '.workflow_runs[] | "\(.id) \(.status) \(.created_at)"' |
-          while read -r id status created; do
-            [ "$id" = "$GITHUB_RUN_ID" ] && continue
+          listing=$(gh api "$api" --jq '.workflow_runs[] | "\(.id) \(.status) \(.created_at)"') || {
+            echo "queue check could not read the run list; leaving the queue alone"
+            exit 0
+          }
+          others=$(printf '%s\n' "$listing" | grep -v "^$GITHUB_RUN_ID " || true)
+          if printf '%s\n' "$others" | grep -q ' in_progress '; then
+            echo "another reader run is reading; a queued run behind it is just waiting its turn"
+            exit 0
+          fi
+          printf '%s\n' "$others" | while read -r id status created; do
+            [ -n "$id" ] || continue
             case "$status" in
               queued|pending) ;;
               *) continue ;;
