@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en-IN"><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y0GM7VRQNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y0GM7VRQNW');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M235QTGB');</script>
+<!-- End Google Tag Manager -->
+<script src="../assets/2026/theme.js?v=20261114r1"></script>
+
+
+
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>darktable 5.8: back up first, then three changes that re-render edits you already made | AiCoN</title>
+<meta name="description" content="darktable 5.8.0 upgrades your library in a way the older version cannot read back. What to copy before you update, the three changes that re-render existing edits, the new masks panel, and the film tone mapper."/>
+<link rel="canonical" href="https://aicon-hub.github.io/posts/darktable-5-8-update-backup-first-new-masks-film-tonemapper-guide.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="AiCoN"/>
+<meta property="og:title" content="darktable 5.8: back up first, then three changes that re-render edits you already made"/>
+<meta property="og:description" content="darktable 5.8.0 upgrades your library in a way the older version cannot read back. What to copy before you update, the three changes that re-render existing edits, the new masks panel, and the film tone mapper."/>
+<meta property="og:url" content="https://aicon-hub.github.io/posts/darktable-5-8-update-backup-first-new-masks-film-tonemapper-guide.html"/>
+<meta property="og:image" content="https://aicon-hub.github.io/assets/dt/01-title.png"/>
+<meta property="og:image:alt" content="darktable 5.8.0 release announcement from darktable.org"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="darktable 5.8: back up first, then three changes that re-render edits you already made"/>
+<meta name="twitter:description" content="darktable 5.8.0 upgrades your library in a way the older version cannot read back. What to copy before you update, the three changes that re-render existing edits, the new masks panel, and the film tone mapper."/>
+<meta name="twitter:image" content="https://aicon-hub.github.io/assets/dt/01-title.png"/>
+<meta property="article:published_time" content="2026-12-29"/>
+<meta property="article:modified_time" content="2026-12-29"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "darktable 5.8: back up first, then three changes that re-render edits you already made", "description": "darktable 5.8.0 upgrades your library in a way the older version cannot read back. What to copy before you update, the three changes that re-render existing edits, the new masks panel, and the film tone mapper.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en-IN", "mainEntityOfPage": "https://aicon-hub.github.io/posts/darktable-5-8-update-backup-first-new-masks-film-tonemapper-guide.html", "author": {"@type": "Organization", "name": "AiCoN"}, "publisher": {"@type": "Organization", "name": "AiCoN"}, "image": "https://aicon-hub.github.io/assets/dt/01-title.png"}</script>
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+
+<link href="../assets/2026/aicon-2026.css?v=20261105tiles1" rel="stylesheet"/>
+<script defer src="../assets/2026/aicon-2026.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/2026/authors.css?v=20261105authors1"/><link rel="stylesheet" href="/assets/2026/app-mode.css?v=20261106app9"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#FF6B2C"/><link rel="stylesheet" href="/assets/2026/app-promo.css?v=20261106promo1"/><script>(function(){try{var q=location.search,ua=navigator.userAgent||"";var inApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]preview-app=1/.test(q)||!!(window.AiCoNNativeBridge&&window.AiCoNNativeBridge.getVersion);var dis=false;try{dis=localStorage.getItem("aicon-app-promo-dismissed")==="1";}catch(e){}if(!inApp&&!dis&&(/Android/i.test(ua)||/[?&]promo=1/.test(q)))document.documentElement.classList.add("app-promo-on");}catch(e){}})();</script><link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header"><div class="shell header-row"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav id="mainnav" aria-label="Main"><a href="/funded/">Funded Abroad</a><a href="../posts/index.html">Guides</a><a href="../index.html#explore">Topics</a><a href="../index.html#closing">Deadlines</a><a href="https://aicon-hub.github.io/posts/about-aicon.html">About</a><button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button><a class="button primary nav-cta" href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">Join WhatsApp</a></nav></div></header>
+<main class="wrap">
+<article class="post"><span class="chip">PHOTO EDITING</span><h1>darktable 5.8: back up first, then three changes that re-render edits you already made</h1>
+<p class="meta">By <a class="byline-link" href="../authors/muhammed-salman.html">Muhammed Salman</a> | Published 29 December 2026 | Sources checked 29 December 2026</p>
+
+<p class="lead">darktable 5.8.0 came out on 21 December 2026, and the feature list is the least interesting part of it. The release notes carry one warning that decides whether you should update today or next month: once 5.8 has opened your library, the older 5.6 build can no longer open it. The notes also describe three changes that alter edits you have already made, without asking, and one of them quietly fixes a colour cast on series you pasted a white balance onto years ago. This is what to copy before you update, and what to look at afterwards.</p>
+
+<figure>
+  <img src="../assets/dt/01-title.png" alt="darktable 5.8.0 release announcement page, headed darktable 5.8.0 released, posted on Mon 21 December 2026 by Pascal Obry">
+  <figcaption>The announcement, posted by Pascal Obry on 21 December 2026. <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">Source</a>: darktable.org, read 29 December 2026.</figcaption>
+</figure>
+
+<div class="checked">
+  <h2>What AiCoN checked</h2>
+  <ul>
+    <li>The release announcement on darktable.org, posted 21 December 2026 and read on 29 December 2026, including its full feature list, its upgrade warning, its checksum block and its note that the 5.8 documentation is not complete yet.</li>
+    <li>Which parts of the release touch existing edits rather than new ones: the white balance paste change, the display profile change, the HDR alignment default, and the automatic disabling of the highlights module. All four are stated in the notes; the notes do not always say they affect old work, so each is quoted below with what it says.</li>
+    <li>What was not done: darktable 5.8 was not installed and no timing was measured for this piece. Every number below is darktable's own, from the release notes, and is marked as theirs.</li>
+  </ul>
+</div>
+
+<h2>The update is one way for your library</h2>
+
+<p>Here is the sentence that matters, from the notes: when you update from the 5.6 series or earlier, your edits are preserved, but the new library and configuration will no longer be usable with your previous version. darktable then says you are strongly advised to take a backup first. Read that as a one way door. If 5.8 misbehaves on your machine, reinstalling 5.6 will not give you your old darktable back, because 5.6 cannot read the database and configuration that 5.8 wrote.</p>
+
+<p>Two things are worth copying, and you do not have to guess where they are. 5.8 adds a switch that prints them: run <code>darktable --print-paths</code> and it lists the resolved config directory, cache directory, data directory and library path for your install, then exits. Run it on the version you have now, before you update, and copy the config directory and the library file it names somewhere else. The config directory holds <code>darktablerc</code>, which is where your preferences live, and the library is the database that holds every edit you have made. Copy both, not one.</p>
+
+<p>Then keep the old installer until you are satisfied. On Windows that is the 5.8 installer you downloaded, plus the 5.6 one you already have, and the notes describe a way to run the two side by side: the Windows installer for development versions lets you set a custom configuration directory and shortcut name for exactly that purpose. That option is described for development builds, so it is not a promise for the stable installer, but it is the honest way to test a point zero release on your own catalogue rather than on someone else's screenshot.</p>
+
+<figure>
+  <img src="../assets/dt/02-upgrade.png" alt="Section of the darktable 5.8.0 release notes warning that the new library and configuration will not be usable with the previous version, and advising a backup first">
+  <figcaption>The warning in full, from the same announcement. <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">Source</a>: darktable.org, 21 December 2026.</figcaption>
+</figure>
+
+<h2>Three changes that re-render edits you already made</h2>
+
+<p>None of these are bugs. Each is a deliberate change that reaches backwards into work you have already finished, which is why the notes mention them almost in passing and why they are worth knowing before you open a client's folder.</p>
+
+<p>The first is white balance. In 5.8, a white balance set to as shot or camera reference uses the edited image's own multipliers when it is pasted from another image, or applied through a style or preset, instead of the multipliers of the image it was copied from. The notes say plainly that this also changes existing edits that received such a white balance from another image, and that it mostly removes a colour cast. That is good news, but it means a wedding or an event you edited by pasting one as shot white balance across a series will now render slightly differently, because every frame uses its own camera reading. If you actually want identical multipliers across a series, the notes give the method: set the white balance on the source image to user modified first, then paste. Series that were given one white balance by pasting as shot in an earlier version have to be pasted again that way.</p>
+
+<p>The second is the display profile. darktable now takes the display profile from the operating system. The darkroom's display profile selectors and the lighttable's set display profile button are gone, and earlier selections are no longer used. On Windows it uses the profile Windows assigns to the monitor, or sRGB when Windows reports none. On macOS it renders to sRGB and lets macOS convert, except for the new wide gamut and HDR display path. So if you had chosen a monitor profile inside darktable, your screen will look different after the update, and the fix is not in darktable: install the monitor profile in the operating system. A new display profile file preference names a specific profile if you need to force one, and a new convert to the display profile in darktable preference exists as a workaround for compositor or driver bugs. Check this on a photograph whose colour you know before you edit anything new.</p>
+
+<p>The third is HDR merge. Merging exposure brackets now aligns them automatically, which removes the ghosting and softness you get from handheld or shaky tripod brackets. It is enabled by default in builds with OpenCV, and it is tunable under preferences, processing, HDR alignment. Old bracket merges will re-render, and mostly for the better, but if you spent time working around ghosting by hand, look at that image again before you send it out.</p>
+
+<p>One more, smaller: the highlights module is now switched off automatically the first time you open a raw with a clean history in the darkroom, when the opposed algorithm found no clipped photosites. That is darktable tidying up a module that was doing nothing, and it changes nothing about the file.</p>
+
+<h2>The masks panel replaces four mask modes and the mask manager</h2>
+
+<p>This is the largest interface change in the release, and it is the one that will make an experienced user feel lost for an afternoon. The separate drawn, parametric, raster and combined mask modes are gone, and so is the mask manager. A module's mask is now built in one place out of groups of elements: drawn shapes, parametric channels, raster masks from other modules and AI objects can be mixed and nested, each group combines its elements with one operator, and each group and each element can carry its own opacity, inversion and refinement. Elements can be renamed, reordered, disabled and soloed, and a mask can be locked against reset, presets, styles and paste. The panel can sit in the module's blending section, move to a utility module, or dock beside the image.</p>
+
+<p>Two practical notes. Existing masks are converted when an edit is opened and render as before, so your old work is not broken, but shortcuts you assigned to the mask manager now drive the same controls in the panel, and the masking section of the preferences dialog has been removed, with its options moved to the masks panel's own popover. If a shortcut stopped doing what you expect, that is where to look.</p>
+
+<p>There is a second change in the same area that matters more than it looks, because it touches how you back up. AI object masks are now stored as pixels in a new <code>.dtdata</code> sidecar next to the XMP, instead of being traced into paths, and the old shift right click PNG export that fed the external raster masks module has been removed. The sidecar is only created for images that use that kind of data, and only when sidecar writing is enabled. If you keep sidecar writing off, or if you back up XMP files only, you are now backing up less than you think: a missing stored mask means the module it masks applies nowhere, and darktable reports the loss. The file follows the image when it is moved, renamed, duplicated or deleted, so the rule is simple. Copy the <code>.dtdata</code> along with the XMP.</p>
+
+<h2>spektrafilm: a tone mapper that models the film process</h2>
+
+<p>The headline new module is a film simulation built on the spektrafilm project by Andrea Volpato. It does not apply a curve that looks like film. It models the physical process, film exposure and development through optical printing and scanning, and reproduces the tonal and colour response that comes out of those stages, including the compression of highlights and shadows and the gradual colour changes as film reaches its exposure limits. Grain, halation and diffusion are part of the simulation rather than a separate effect on top.</p>
+
+<p>What that means in practice is that it rewards a few minutes of experiment and punishes a blind click. It is a tone mapper, so it sits early and decides the shape of everything after it, which is the reason to try it on a duplicate and compare against the AgX or sigmoid version you already have rather than switching it on in a finished edit. The notes also warn that the 5.8 manual is not complete yet, so the module will be learned by trying it for a while. If you shoot film and scan it, this is the reason to update. If you shoot raw and are happy with AgX, it is a thing to look at, not a thing to adopt on a deadline.</p>
+
+<figure>
+  <img src="../assets/dt/03-film.png" alt="Release notes paragraph describing the spektrafilm based analog film simulation tone mapper and its grain, halation and diffusion">
+  <figcaption>How darktable describes the film module in its own notes. <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">Source</a>: darktable.org, 21 December 2026.</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/dt/film.jpg" alt="Photograph published with the darktable 5.8.0 announcement">
+  <figcaption>The image darktable published with the release. <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">Source</a>: darktable.org, 21 December 2026.</figcaption>
+</figure>
+
+<p>Two other modules arrive with it: a saturation curve that remaps saturation and brilliance with two curves plotted against each pixel's own perceptually normalised saturation, offered as a scene referred alternative to the colour zones chroma curve, and a contrast and texture module for local contrast and clarity with edge aware, exposure invariant filters.</p>
+
+<h2>The AI piece: darktable-mcp</h2>
+
+<p>darktable 5.8 ships a new binary called <code>darktable-mcp</code>, a headless sibling to <code>darktable-cli</code>, that lets an AI agent drive the raw pipeline over the Model Context Protocol. An agent can list modules and inspect their parameter schemas, develop an image through a given module stack and get back a preview or per channel statistics, and read history, styles and metadata from the library. Parameters are addressed by name through darktable's own introspection rather than by fixed offsets, so a saved stack stays valid when a module changes, and renders run on a throwaway duplicate so the source image is never modified.</p>
+
+<p>That last point is the one to understand. This is not an assistant inside darktable, and it is not a chat window. It is a local process that something else talks to, and the guarantee it makes is narrow and useful: whatever an agent asks for, your original file is not written to. What the agent you connect does with the previews it gets back is a question about that agent, not about darktable, so treat it the way you would treat any tool you point at your photo folder. For anyone scripting exports or batch looks, the by name parameter addressing is the real feature, because it means a stack written today does not silently break next release.</p>
+
+<figure>
+  <img src="../assets/dt/04-mcp.png" alt="Release notes paragraph describing the darktable-mcp server and what an AI agent can do with it">
+  <figcaption>The MCP server described in darktable's own notes. <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">Source</a>: darktable.org, 21 December 2026.</figcaption>
+</figure>
+
+<h2>For the laptop most readers have</h2>
+
+<p>Windows users get printing, which they have not had before. The print view now opens on Windows with the same features Linux and macOS users have had, using the XPS print API, and the first print opens a settings dialog so you can confirm the settings darktable does not expose. Print jobs with a paper profile stay 16 bit through the pipeline. If you have been exporting a TIFF and printing it from another program, that step is no longer needed.</p>
+
+<p>The performance work is the part that will show up on an ordinary machine. The lighttable timeline no longer slows down with the size of a collection: darktable's own figure is that with 100,000 images it took about 15 minutes to draw and now takes a few seconds. Many more modules run on the GPU when OpenCL is on, including the AMaZE and LMMSE demosaicers, raw denoise for Bayer sensors, and the retouch module's heal solver, so the image stops shuttling back to the CPU in the middle of the pipeline. On a machine with two graphics devices, a discrete GPU is now chosen ahead of an integrated one, and darktable's example is an export that went from about 2.5 seconds on integrated graphics to about 0.4 seconds on the discrete chip. On a laptop with only integrated graphics you get the smaller share of this, and the preference page now lists the OpenCL devices it found so you can switch one off without editing a config file.</p>
+
+<p>Two smaller things worth knowing before you download. There is a separate Windows on ARM installer, <code>darktable-5.8.0-woa64.exe</code>, alongside the usual <code>win64</code> one, so a Snapdragon laptop should take the woa64 build rather than run the x64 one under emulation. And the release page publishes sha256 checksums for every artefact. On Windows, where most people here will download an exe, check the hash before you run it; the command is in the release notes and the value is on the same page.</p>
+
+<h2>What this does not cover</h2>
+
+<p>No install was performed for this piece, so nothing here is a report of how 5.8 behaves on a particular laptop, and no import, edit or export was timed. The documentation for 5.8 is not complete, which darktable says itself, so a few of the new modules have no manual page yet. The release notes do not list CVE identifiers, so none are given above. And the one way door is the only warning in this release that can cost you work, which is why it is first.</p>
+
+<h2>Sources</h2>
+<p>darktable 5.8.0 released, darktable.org, posted 21 December 2026, read 29 December 2026: <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">darktable.org/2026/12/darktable-5.8.0-released</a>. The GitHub release tag it points to: <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.8.0">github.com/darktable-org/darktable</a>. The spektrafilm project the film module is based on: <a href="https://github.com/andreavolpato/spektrafilm">github.com/andreavolpato/spektrafilm</a>. Downloads and checksums are on the announcement page above.</p>
+</article>
+
+<div class="aicon-engage" id="aicon-engage">
+<button type="button" class="aicon-like" id="aicon-like" aria-pressed="false" aria-label="Like this guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> <span id="aicon-like-count"></span></button>
+<a class="aicon-discuss" href="https://t.me/aiconictalks" target="_blank" rel="noopener">Discuss on Telegram</a>
+</div>
+<style>.aicon-engage{display:flex;gap:10px;align-items:center;margin:28px 0;flex-wrap:wrap}.aicon-like{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#c2410c;font:inherit;cursor:pointer}.aicon-like[aria-pressed="true"]{background:#ea580c;border-color:#ea580c;color:#fff}.aicon-discuss{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#ea580c;color:#fff;text-decoration:none;font:inherit}.aicon-discuss:hover{background:#c2410c}@media (prefers-color-scheme:dark){.aicon-like{background:#181818;border-color:#333;color:#fb923c}.aicon-like[aria-pressed="true"]{background:#ea580c;color:#fff;border-color:#ea580c}}</style>
+<script>(function(){var API="https://aicon-likes.aicon4tech.workers.dev";var slug=location.pathname.split("/").pop().replace(/\.html$/,"");if(!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))return;var btn=document.getElementById("aicon-like"),out=document.getElementById("aicon-like-count");if(!btn||!out)return;var key="aicon-liked:"+slug,liked=false;try{liked=localStorage.getItem(key)==="1"}catch(e){}
+function paint(n){out.textContent=n==null?"":String(n);btn.setAttribute("aria-pressed",liked?"true":"false")}
+paint(null);
+fetch(API+"/api/likes?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){paint(typeof j.count==="number"?j.count:0)}).catch(function(){});
+btn.addEventListener("click",function(){var cur=parseInt(out.textContent||"0",10)||0;liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(Math.max(0,cur+(liked?1:-1)));
+fetch(API+(liked?"/api/like":"/api/unlike"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(j){if(typeof j.count==="number")paint(j.count)}).catch(function(){liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(cur)})});})();</script>
+<footer class="site-footer" id="contact"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><p>Your Trusted Tech Companion.<br/>Every guide shows what we checked, and what we could not confirm.</p></div><div><h3>Explore</h3><ul><li><a href="../posts/index.html">All guides</a></li><li><a href="../index.html#explore">Topics</a></li><li><a href="../index.html#closing">Deadlines</a></li></ul></div><div><h3>AiCoN</h3><ul><li><a href="https://aicon-hub.github.io/posts/about-aicon.html">About AiCoN</a></li><li><a href="../index.html#checks">How we check</a></li><li><a href="mailto:aicon4tech@gmail.com">Contact</a></li><li><a href="https://github.com/aicon-hub/aicon-hub.github.io/releases">Get the app</a></li><li><a href="../authors/">Authors</a></li><li><a href="../write/">Write for AiCoN</a></li></ul></div><div><h3>Follow</h3><ul><li><a href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">WhatsApp channel</a></li><li><a href="https://t.me/AiCoN4tech">Telegram</a></li><li><a href="https://icon4tech.blogspot.com">Blog (older posts)</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 AiCoN</small><div class="footer-mail"><a href="mailto:aicon4tech@proton.me">aicon4tech@proton.me</a><a href="mailto:aicon4tech@gmail.com">aicon4tech@gmail.com</a></div><a class="to-top" href="#" data-to-top>Back to top ↑</a></div></div><div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer><script defer src="/assets/2026/app-mode.js?v=20261106app9"></script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})}</script></body></html>
