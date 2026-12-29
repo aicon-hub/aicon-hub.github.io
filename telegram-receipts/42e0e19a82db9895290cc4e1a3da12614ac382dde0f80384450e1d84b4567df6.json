@@ -1,7 +1,9 @@
 {
   "post_id": "rbi-payments-square-2000",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52542539111",
-  "message_ids": []
+  "message_ids": [
+    911
+  ]
 }
