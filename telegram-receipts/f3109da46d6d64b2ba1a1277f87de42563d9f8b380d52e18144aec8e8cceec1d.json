@@ -1,7 +1,9 @@
 {
   "post_id": "nisar-soil-text-2100",
   "article_url": "https://aicon-hub.github.io/posts/nisar-soil-moisture-100m-india-bhoonidhi-beta-2026-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52553455715",
-  "message_ids": []
+  "message_ids": [
+    912
+  ]
 }
