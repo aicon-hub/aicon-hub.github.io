@@ -1,7 +1,9 @@
 {
   "post_id": "ling-33-flash-square-1642",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52508424928",
-  "message_ids": []
+  "message_ids": [
+    903
+  ]
 }
