@@ -1,7 +1,9 @@
 {
   "post_id": "linux-kernel-cve-text-1400",
   "article_url": "https://aicon-hub.github.io/posts/linux-kernel-netfilter-ipv6-firewall-bypass-cve-2026-13281-patched-versions.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52482718937",
-  "message_ids": []
+  "message_ids": [
+    896
+  ]
 }
