@@ -1,7 +1,9 @@
 {
   "post_id": "ecommerce-rules-square-1646",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52509069869",
-  "message_ids": []
+  "message_ids": [
+    905
+  ]
 }
