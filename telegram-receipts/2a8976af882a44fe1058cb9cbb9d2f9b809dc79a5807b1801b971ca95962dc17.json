@@ -1,7 +1,9 @@
 {
   "post_id": "trai-qos-square-1638",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52507629934",
-  "message_ids": []
+  "message_ids": [
+    901
+  ]
 }
