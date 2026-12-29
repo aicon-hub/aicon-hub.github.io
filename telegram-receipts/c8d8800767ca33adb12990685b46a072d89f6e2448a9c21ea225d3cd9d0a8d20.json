@@ -1,7 +1,9 @@
 {
   "post_id": "rbi-custprot-square-2300",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52575855112",
-  "message_ids": []
+  "message_ids": [
+    919
+  ]
 }
