@@ -1,7 +1,9 @@
 {
   "post_id": "cert-in-apple-text-1100",
   "article_url": "https://aicon-hub.github.io/posts/cert-in-apple-ios-27-3-1-which-version-iphone-ipad-mac-watch-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52457195326",
-  "message_ids": []
+  "message_ids": [
+    888
+  ]
 }
