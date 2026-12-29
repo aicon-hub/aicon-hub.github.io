@@ -33,6 +33,35 @@ jobs:
               sleep "$delay"
             done
           fi
+      - name: Replace a reader run stuck in the queue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/tg-read.yml/runs?per_page=5"
+          now=$(date -u +%s)
+          gh api "$api" --jq '.workflow_runs[] | "\(.id) \(.status) \(.created_at)"' |
+          while read -r id status created; do
+            [ "$id" = "$GITHUB_RUN_ID" ] && continue
+            case "$status" in
+              queued|pending) ;;
+              *) continue ;;
+            esac
+            age=$(( now - $(date -u -d "$created" +%s) ))
+            echo "queued run $id status=$status created $created (${age}s ago)"
+            if [ "$age" -ge 600 ]; then
+              echo "queued run $id has been waiting ${age}s; replacing it"
+              if timeout 20s gh workflow run tg-read.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+                echo "dispatched a replacement for $id"
+              else
+                echo "replacement dispatch failed for $id"
+              fi
+              break
+            fi
+          done
+          echo "queue check done"
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
