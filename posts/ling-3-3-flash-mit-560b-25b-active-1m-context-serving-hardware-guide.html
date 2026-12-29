@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en-IN"><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y0GM7VRQNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y0GM7VRQNW');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M235QTGB');</script>
+<!-- End Google Tag Manager -->
+<script src="../assets/2026/theme.js?v=20261114r1"></script>
+
+
+
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Ling-3.3-flash is MIT licensed and 560B: what it takes to run, and what changed from 3.2 | AiCoN</title>
+<meta name="description" content="Ant Group&#x27;s inclusionAI published Ling-3.3-flash on Hugging Face under MIT: 560B parameters with 25B active, text, image and video input, a 1M-token context, and a serving recipe that starts at eight 141GB-class GPUs. What changed from 3.2, and what the licence does not give you."/>
+<link rel="canonical" href="https://aicon-hub.github.io/posts/ling-3-3-flash-mit-560b-25b-active-1m-context-serving-hardware-guide.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="AiCoN"/>
+<meta property="og:title" content="Ling-3.3-flash is MIT licensed and 560B: what it takes to run, and what changed from 3.2"/>
+<meta property="og:description" content="Ant Group&#x27;s inclusionAI published Ling-3.3-flash on Hugging Face under MIT: 560B parameters with 25B active, text, image and video input, a 1M-token context, and a serving recipe that starts at eight 141GB-class GPUs. What changed from 3.2, and what the licence does not give you."/>
+<meta property="og:url" content="https://aicon-hub.github.io/posts/ling-3-3-flash-mit-560b-25b-active-1m-context-serving-hardware-guide.html"/>
+<meta property="og:image" content="https://aicon-hub.github.io/assets/lg/01-card-top.png"/>
+<meta property="og:image:alt" content="Hugging Face model card for inclusionAI Ling-3.3-flash, 560B with 25B active, MIT licensed"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Ling-3.3-flash is MIT licensed and 560B: what it takes to run, and what changed from 3.2"/>
+<meta name="twitter:description" content="Ant Group&#x27;s inclusionAI published Ling-3.3-flash on Hugging Face under MIT: 560B parameters with 25B active, text, image and video input, a 1M-token context, and a serving recipe that starts at eight 141GB-class GPUs. What changed from 3.2, and what the licence does not give you."/>
+<meta name="twitter:image" content="https://aicon-hub.github.io/assets/lg/01-card-top.png"/>
+<meta property="article:published_time" content="2026-12-29"/>
+<meta property="article:modified_time" content="2026-12-29"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ling-3.3-flash is MIT licensed and 560B: what it takes to run, and what changed from 3.2", "description": "Ant Group's inclusionAI published Ling-3.3-flash on Hugging Face under MIT: 560B parameters with 25B active, text, image and video input, a 1M-token context, and a serving recipe that starts at eight 141GB-class GPUs. What changed from 3.2, and what the licence does not give you.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en-IN", "mainEntityOfPage": "https://aicon-hub.github.io/posts/ling-3-3-flash-mit-560b-25b-active-1m-context-serving-hardware-guide.html", "author": {"@type": "Organization", "name": "AiCoN"}, "publisher": {"@type": "Organization", "name": "AiCoN"}, "image": "https://aicon-hub.github.io/assets/lg/01-card-top.png"}</script>
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+
+<link href="../assets/2026/aicon-2026.css?v=20261105tiles1" rel="stylesheet"/>
+<script defer src="../assets/2026/aicon-2026.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/2026/authors.css?v=20261105authors1"/><link rel="stylesheet" href="/assets/2026/app-mode.css?v=20261106app9"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#FF6B2C"/><link rel="stylesheet" href="/assets/2026/app-promo.css?v=20261106promo1"/><script>(function(){try{var q=location.search,ua=navigator.userAgent||"";var inApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]preview-app=1/.test(q)||!!(window.AiCoNNativeBridge&&window.AiCoNNativeBridge.getVersion);var dis=false;try{dis=localStorage.getItem("aicon-app-promo-dismissed")==="1";}catch(e){}if(!inApp&&!dis&&(/Android/i.test(ua)||/[?&]promo=1/.test(q)))document.documentElement.classList.add("app-promo-on");}catch(e){}})();</script><link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/><link rel="stylesheet" href="/assets/caption-collapse.css"/>
+</head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header"><div class="shell header-row"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav id="mainnav" aria-label="Main"><a href="/funded/">Funded Abroad</a><a href="../posts/index.html">Guides</a><a href="../index.html#explore">Topics</a><a href="../index.html#closing">Deadlines</a><a href="https://aicon-hub.github.io/posts/about-aicon.html">About</a><button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button><a class="button primary nav-cta" href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">Join WhatsApp</a></nav></div></header>
+<main class="wrap">
+<article class="post"><span class="chip">AI MODELS</span><h1>Ling-3.3-flash is MIT licensed and 560B: what it takes to run, and what changed from 3.2</h1>
+<p class="meta">By <a class="byline-link" href="../authors/muhammed-salman.html">Muhammed Salman</a> | Published 29 December 2026 | Sources checked 29 December 2026</p>
+
+<p class="lead">Ant Group's inclusionAI published Ling-3.3-flash on Hugging Face under the MIT licence, and the licence is the part most coverage leads with. The part that decides whether you can use it is the serving recipe: the model card asks for eight 141GB-class GPUs, H200 or B200, to run its native 1M-token context, or four GB300 cards at a smaller tensor-parallel size. It is a 560B mixture-of-experts model with 25B parameters active per token, and it takes text, images and video. The card also carries the publisher's own benchmark table, which is where the real story of this release sits: the jump from Ling-3.2-flash is in agentic tool use and in hallucination, not in raw size.</p>
+
+<figure>
+  <img src="../assets/lg/01-card-top.png" alt="Hugging Face model card for inclusionAI Ling-3.3-flash showing the MIT licence tag, the model name, and the opening paragraph describing a 560B multimodal mixture-of-experts model with 25B active parameters">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The model card as published, with the MIT licence tag visible under the title. <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Source</a>: inclusionAI/Ling-3.3-flash on Hugging Face, read 29 December 2026.</div></details></figcaption>
+</figure>
+
+
+<h2>What the model is</h2>
+
+<p>The card describes a native multimodal mixture-of-experts model: 560B parameters in total, 25B active per token, taking text, image and video as input inside a 1M-token context window. Native here means the vision and video handling is part of the model rather than a separate adapter bolted onto a text model, which is the same claim the previous release made.</p>
+
+<figure>
+  <img src="../assets/lg/02-architecture-table.png" alt="Architecture table from the model card: hybrid-linear MoE, total 560B with 25B activated, 72 transformer layers, attention composition 63 KDA plus 9 CSA at 7 to 1, 512 routed experts, 1 shared expert, 8 activated experts">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The architecture table, including the 63 KDA and 9 CSA attention split. <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Source</a>: the model card, read 29 December 2026.</div></details></figcaption>
+</figure>
+
+<p>The architecture row worth noticing is the attention mix. Sixty three layers use KDA and nine use CSA in a 7 to 1 ratio, and there are 512 routed experts with 8 activated per token plus one shared expert. That combination is what keeps the active parameter count at 25B while the total stays at 560B, and it is why the memory requirement is driven by the weights rather than by the compute per token.</p>
+
+<h2>What changed from Ling-3.2-flash</h2>
+
+<p>Same parameter scale, different scores. On the Artificial Analysis Intelligence Index, version 5.1.1, the card puts Ling-3.3-flash at 41, up 11 points from 30. The rest of the table says where those points came from.</p>
+
+<p>Scientific reasoning on Terminal-Bench-Science 0.1 rises from 19.1 per cent to 39.0 per cent. HLE Diamond goes from 18.5 to 37.1. AutomationBench-AA, which measures multi-step workflow automation, climbs from 64.4 to 78.7. Professional document understanding on GDP.pdf goes from meeting every requirement on 24.8 per cent of tasks to 38.0 per cent. And on AA-Omniscience the hallucination rate falls from 34.7 per cent to 20.8 per cent while accuracy edges from 31.8 per cent to 34.0 per cent, which is the single most useful line in the table: a model that is wrong less often matters more than one that is right slightly more often.</p>
+
+<figure>
+  <img src="../assets/lg/04-numbers.png" alt="Chart from the model card comparing Ling-3.3-flash on the Artificial Analysis Intelligence Index, followed by the sentence describing the rise on Terminal-Bench-Science from 19.1 to 39.0 per cent">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The intelligence index chart, with the Terminal-Bench-Science jump stated in the text below it. <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Source</a>: the model card, read 29 December 2026.</div></details></figcaption>
+</figure>
+
+<p>All of those numbers are the publisher's own, and the card credits Artificial Analysis for the index and names the harness used for each task, down to the Claude Code version in some cases. That is more disclosure than most model cards give, and it is still not an independent test. Read them as the vendor's claims about its own model, with the methodology named.</p>
+
+<h2>What it takes to run</h2>
+
+<p>The card gives a Docker image and a launch command, and the sizes are not small. Standard serving with the native 1M context needs eight 141GB-class GPUs, H200 or B200, with tensor parallelism of 8. On four GB300 cards it runs with a tensor-parallel size of 4 and a different bf16 kernel backend. A separate DSpark variant of the model is published for speculative decoding, and the serving cookbook covers prefill-decode disaggregation and multi-tier caching for people running it at scale.</p>
+
+<figure>
+  <img src="../assets/lg/03-quickstart.png" alt="Quickstart section of the model card introducing SGLang and the hardware matrix of four GB300 GPUs or eight B200 and H200 GPUs">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The quickstart section, where the hardware matrix lives. <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Source</a>: the model card, read 29 December 2026.</div></details></figcaption>
+</figure>
+
+<p>Put plainly: this is not a model anyone runs on a laptop, and it is not a model a small team stands up on one rented GPU either. Eight H200-class cards is a capital cost in crores or an hourly bill that only makes sense when the hardware is shared across many customers. The practical way most people will meet this model is through a provider that hosts it, not on their own machine.</p>
+
+<h2>What the MIT licence does and does not give you</h2>
+
+<p>It gives you the weights, the right to use them commercially, and the right to modify and redistribute them, with no field-of-use restriction and no separate commercial agreement to sign. For an Indian team building a product, that removes the negotiation that closed models require and the licence review that some open-weight releases still trigger.</p>
+
+<p>It does not give you a service. The licence carries no warranty and no support, the model page showed no inference provider deployment when it was read, and the hardware is yours to find. It also does not make the weights small: MIT is a legal permission, and it does not shrink 560B parameters or the memory they need.</p>
+
+<h2>Who this is for</h2>
+
+<p>If you have GPU capacity, or you are choosing a model to serve behind your own product, this is a serious candidate on licence terms alone, and the hallucination improvement is the number to weigh. If you wanted a free chatbot to try this evening, this release is not that, and the card does not pretend otherwise. The honest summary is that the licence is the easy part and the serving bill is the decision.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">inclusionAI/Ling-3.3-flash model card</a> on Hugging Face, read 29 December 2026. Licence, introduction, benchmark table and footnotes, architecture table, and the SGLang serving instructions.</li>
+  <li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/config.json">config.json</a> in the same repository, read 29 December 2026, for the maximum position embeddings, layer count and experts per token.</li>
+  <li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark">Ling-3.3-flash-dspark</a>, the speculative decoding variant the card links to.</li>
+</ul>
+<p>Every page listed above was read on 29 December 2026. Corrections to this post go to AiCoN. Details can change; check the official source before you act.</p>
+</article>
+
+<div class="aicon-engage" id="aicon-engage">
+<button type="button" class="aicon-like" id="aicon-like" aria-pressed="false" aria-label="Like this guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> <span id="aicon-like-count"></span></button>
+<a class="aicon-discuss" href="https://t.me/aiconictalks" target="_blank" rel="noopener">Discuss on Telegram</a>
+</div>
+<style>.aicon-engage{display:flex;gap:10px;align-items:center;margin:28px 0;flex-wrap:wrap}.aicon-like{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#c2410c;font:inherit;cursor:pointer}.aicon-like[aria-pressed="true"]{background:#ea580c;border-color:#ea580c;color:#fff}.aicon-discuss{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#ea580c;color:#fff;text-decoration:none;font:inherit}.aicon-discuss:hover{background:#c2410c}@media (prefers-color-scheme:dark){.aicon-like{background:#181818;border-color:#333;color:#fb923c}.aicon-like[aria-pressed="true"]{background:#ea580c;color:#fff;border-color:#ea580c}}</style>
+<script>(function(){var API="https://aicon-likes.aicon4tech.workers.dev";var slug=location.pathname.split("/").pop().replace(/\.html$/,"");if(!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))return;var btn=document.getElementById("aicon-like"),out=document.getElementById("aicon-like-count");if(!btn||!out)return;var key="aicon-liked:"+slug,liked=false;try{liked=localStorage.getItem(key)==="1"}catch(e){}
+function paint(n){out.textContent=n==null?"":String(n);btn.setAttribute("aria-pressed",liked?"true":"false")}
+paint(null);
+fetch(API+"/api/likes?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){paint(typeof j.count==="number"?j.count:0)}).catch(function(){});
+btn.addEventListener("click",function(){var cur=parseInt(out.textContent||"0",10)||0;liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(Math.max(0,cur+(liked?1:-1)));
+fetch(API+(liked?"/api/like":"/api/unlike"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(j){if(typeof j.count==="number")paint(j.count)}).catch(function(){liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(cur)})});})();</script>
+<footer class="site-footer" id="contact"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><p>Your Trusted Tech Companion.<br/>Every guide shows what we checked, and what we could not confirm.</p></div><div><h3>Explore</h3><ul><li><a href="../posts/index.html">All guides</a></li><li><a href="../index.html#explore">Topics</a></li><li><a href="../index.html#closing">Deadlines</a></li></ul></div><div><h3>AiCoN</h3><ul><li><a href="https://aicon-hub.github.io/posts/about-aicon.html">About AiCoN</a></li><li><a href="../index.html#checks">How we check</a></li><li><a href="mailto:aicon4tech@gmail.com">Contact</a></li><li><a href="https://github.com/aicon-hub/aicon-hub.github.io/releases">Get the app</a></li><li><a href="../authors/">Authors</a></li><li><a href="../write/">Write for AiCoN</a></li></ul></div><div><h3>Follow</h3><ul><li><a href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">WhatsApp channel</a></li><li><a href="https://t.me/AiCoN4tech">Telegram</a></li><li><a href="https://icon4tech.blogspot.com">Blog (older posts)</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 AiCoN</small><div class="footer-mail"><a href="mailto:aicon4tech@proton.me">aicon4tech@proton.me</a><a href="mailto:aicon4tech@gmail.com">aicon4tech@gmail.com</a></div><a class="to-top" href="#" data-to-top>Back to top ↑</a></div></div><div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer><script defer src="/assets/2026/app-mode.js?v=20261106app9"></script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})}</script></body></html>
