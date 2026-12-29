@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "programs": [
     {
       "id": "grips-japan-2027",
@@ -97,15 +97,15 @@
       "name": "Stipendium Hungaricum 2027/28",
       "country": "Hungary",
       "type": "study",
-      "status": "expected",
-      "deadline": null,
-      "deadlineLabel": "2027/28 call not yet published; official site says it will open soon (last cycle closed 15 January)",
-      "funding": "All tuition fees covered and accommodation costs supported, plus a monthly stipend.",
-      "eligibility": "Indian applicants are eligible (India is a partner country). Applications go through the official online system with nomination by the Indian sending partner.",
-      "note": "Official site banner now reads: Application for the 2027/28 academic year will open soon (seen 27 November 2026). The call is not open yet; treat any earlier date from third-party sites as unconfirmed.",
+      "status": "open",
+      "deadline": "2027-02-01",
+      "deadlineLabel": "2027/28 application open now; deadline extended to 1 February 2027, 2 p.m. CET (6:30 p.m. IST).",
+      "funding": "Tuition fees covered, plus a monthly stipend of HUF 43,700 (about EUR 120), a free dormitory place or a HUF 40,000 a month housing contribution, and supplementary medical insurance of up to HUF 65,000 a year, per the 2027/28 call for applications.",
+      "eligibility": "India is a Sending Partner in the 2027/28 call (listed as the Republic of India). Applications go through the official online system, and the application is only eligible if the Indian Sending Partner nominates the applicant.",
+      "note": "The 2027/28 application system opened on 15 December 2026. Tempus Public Foundation extended the deadline from 15 January to 1 February 2027, 2 p.m. CET (official notice dated 22 December 2026). The main Stipendium website was scheduled to be offline from 23 December 2026 to 4 January 2027; the application platform itself stays available. Apply only through the official system, and check the call PDF for the bachelor's, master's and non-degree rules; doctoral study has a separate call.",
       "url": "https://stipendiumhungaricum.hu/",
       "cta": "Stipendium Hungaricum official site",
-      "verified": "2026-11-27"
+      "verified": "2026-12-29"
     },
     {
       "id": "turkiye-burslari-2027",
