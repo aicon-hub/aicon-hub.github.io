@@ -29,11 +29,12 @@
 <meta content="https://aicon-hub.github.io/assets/howto/baidu-unlimited-ocr-2-open-ocr-model-multi-page-demo-limits-guide-test.png" name="twitter:image"/>
 <meta content="Baidu Unlimited OCR 2: what it is and what we could test" name="twitter:title"/>
 <meta content="Baidu's open OCR model reads multi-page documents in one request. What Baidu's own pages say, what changed in version 2, and one small demo test on the earlier version, 27 October 2026." name="twitter:description"/>
+<link rel="stylesheet" href="/assets/caption-collapse.css"/>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">Ai<span>CoN</span></a><nav><a href="index.html">Posts</a><a href="../index.html#contact">Contact</a><a href="about-aicon.html">About AiCoN</a></nav></div></header>
 <main class="wrap">
 <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Posts</a> / Baidu Unlimited OCR</p>
-<article class="post"><span class="chip">AI OPEN SOURCE</span><figure><img alt="Baidu logo" height="512" src="../assets/howto/baidu-unlimited-ocr-2-open-ocr-model-multi-page-demo-limits-guide-logo.png" style="width:180px;height:180px;background:#fff;border-radius:14px;max-width:100%" width="512"/><figcaption>Baidu</figcaption></figure><h1>Baidu Unlimited OCR 2: what it is and what we could test</h1><p class="meta">By AiCoN | Published 27 October 2026 | Sources checked 27 October 2026</p>
+<article class="post"><span class="chip">AI OPEN SOURCE</span><figure><img alt="Baidu logo" height="512" src="../assets/howto/baidu-unlimited-ocr-2-open-ocr-model-multi-page-demo-limits-guide-logo.png" style="width:180px;height:180px;background:#fff;border-radius:14px;max-width:100%" width="512"/><figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Baidu</div></details></figcaption></figure><h1>Baidu Unlimited OCR 2: what it is and what we could test</h1><p class="meta">By AiCoN | Published 27 October 2026 | Sources checked 27 October 2026</p>
 <p class="lead">Unlimited OCR is an open model from Baidu that turns scanned pages into text. Its selling point is that it can take the pages of a document together, in one request, so text that continues across pages stays in context. Version 2 was announced on 27 October 2026. This is mainly a source-based explainer: we did not run version 2 or install anything. We ran one small test of the earlier version on Baidu's hosted demo with a made-up notice, and we could not confirm the multi-page part ourselves.</p>
 <h2>Quick facts</h2>
 <ul>
@@ -56,7 +57,7 @@
 <li><strong>PDF:</strong> a two-page PDF stayed on "Rendering PDF" in our browser and we did not get a result.</li>
 <li><strong>We did not check:</strong> version 2, a local install, speed benchmarks, accuracy on real scans, other languages and Baidu's benchmark numbers.</li>
 </ul>
-<figure><img alt="Baidu Unlimited OCR demo showing the page 1 text of the sample notice" height="1080" src="../assets/howto/baidu-unlimited-ocr-2-open-ocr-model-multi-page-demo-limits-guide-test.png" width="1920"/><figcaption>Our test, 27 October 2026: Baidu's demo after we uploaded a made-up two-page TIFF. Only the text of page 1 came back. The left pane is blank because the demo did not render a preview of our file.</figcaption></figure>
+<figure><img alt="Baidu Unlimited OCR demo showing the page 1 text of the sample notice" height="1080" src="../assets/howto/baidu-unlimited-ocr-2-open-ocr-model-multi-page-demo-limits-guide-test.png" width="1920"/><figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Our test, 27 October 2026: Baidu's demo after we uploaded a made-up two-page TIFF. Only the text of page 1 came back. The left pane is blank because the demo did not render a preview of our file.</div></details></figcaption></figure>
 <h2>What to take from this</h2>
 <ul>
 <li>Real and from Baidu, with an MIT licence stated in the repository and on the model pages.</li>

@@ -84,7 +84,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head><body>
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/><link rel="stylesheet" href="/assets/caption-collapse.css"/>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -98,26 +99,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/sv/01-og.png" alt="Serv00 artwork reading Revolutionary Hosting for Free, 3 GB for free, no adverts, no hooks, with logos for PHP, Python, Node.js, Ruby, Git, MySQL, PostgreSQL and MongoDB">
-  <figcaption>Serv00's own artwork for the free service, which states the 3 GB and the no-ads position. <a href="https://www.serv00.com/">Source</a>: serv00.com, read 26 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Serv00's own artwork for the free service, which states the 3 GB and the no-ads position. <a href="https://www.serv00.com/">Source</a>: serv00.com, read 26 December 2026.</div></details></figcaption>
 </figure>
 
-<div class="checked">
-  <h2>What AiCoN checked</h2>
-  <ul>
-    <li>Every figure in this post comes from Serv00's own offer table on its home page, read on 26 December 2026. Nothing here is taken from a review or a directory listing.</li>
-    <li>Storage: 3 GB on SSD arrays. Serv00 says NVMe. Confirmed on the offer table.</li>
-    <li>Transfer: unlimited monthly. Confirmed.</li>
-    <li>Websites: up to 100 on one account. Confirmed.</li>
-    <li>Databases: 16 in total, but they are split by type: 10 MySQL, 3 PostgreSQL and 3 MongoDB. A guide that says "16 databases" without the split is misleading, because a MySQL-heavy project runs out at 10.</li>
-    <li>Resources: 512 MB of RAM, 15 system processes, 3 TCP or UDP ports, 3 PHP interpreter versions, 3 Git, SVN or Mercurial repositories. Confirmed on the offer table.</li>
-    <li>Placement: European Union servers. Confirmed. The company is registered in Tarnów, Poland.</li>
-    <li>Free subdomain: the offer table lists the pattern <code>login.serv00.net</code>, and the terms of service describe the addresses as <code>name.serv00.net</code>. Either way it is a subdomain of serv00.net, not a domain you own.</li>
-    <li>SSL: automatic Let's Encrypt certificates with renewals, and SNI support, per Serv00's documentation and offer table.</li>
-    <li>Ads: none on your pages. The offer table lists "No ads", and the home page says no adverts and no hooks.</li>
-    <li>Signup: the registration form is open on 26 December 2026, with no closure notice on the page. It asks for a country, a challenge question and acceptance of the terms, and Serv00 tells applicants the application is reviewed by hand and "usually takes anywhere from a few hours up to 72 hours". No account was created to test this, so the review step is Serv00's stated process, not something AiCoN watched happen.</li>
-    <li>What was not done: no account was registered, no email address was submitted and no site was uploaded. This is a guide to what Serv00 documents, not a hands-on test.</li>
-  </ul>
-</div>
 
 <h2>What you actually get</h2>
 
@@ -156,28 +140,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/sv/03-add-site.png" alt="Serv00 DevilWEB panel, Add website screen with a Domain field and an Add button">
-  <figcaption>The Add website screen in Serv00's DevilWEB panel, from Serv00's own documentation. <a href="https://docs.serv00.com/WWW/">Source</a>: docs.serv00.com, read 26 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The Add website screen in Serv00's DevilWEB panel, from Serv00's own documentation. <a href="https://docs.serv00.com/WWW/">Source</a>: docs.serv00.com, read 26 December 2026.</div></details></figcaption>
 </figure>
 
 <p>If you do not own a domain, use the free subdomain. Add the site under <code>name.serv00.net</code> and it resolves without you touching DNS. If you do own a domain, point its A record at the web IP address shown in the panel before you ask for a certificate, because Let's Encrypt checks that record from outside.</p>
 
 <figure>
   <img src="../assets/sv/02-www-list.png" alt="Serv00 panel list of WWW websites showing domain names and site types">
-  <figcaption>The website list in the panel, from Serv00's documentation. Each row is one of your 100. <a href="https://docs.serv00.com/WWW/">Source</a>: docs.serv00.com, read 26 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The website list in the panel, from Serv00's documentation. Each row is one of your 100. <a href="https://docs.serv00.com/WWW/">Source</a>: docs.serv00.com, read 26 December 2026.</div></details></figcaption>
 </figure>
 
 <p>SSL is free and automatic once the domain points at the account: generate a Let's Encrypt certificate from the SSL section and Serv00 renews it for you. SNI means you do not need a private IP for it.</p>
 
 <figure>
   <img src="../assets/sv/04-ssl.png" alt="Serv00 SSL management screen listing IP addresses available for Let's Encrypt certificates">
-  <figcaption>SSL management in the panel, from Serv00's documentation. The certificate count sits at zero until you generate one. <a href="https://docs.serv00.com/SSL/">Source</a>: docs.serv00.com, read 26 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">SSL management in the panel, from Serv00's documentation. The certificate count sits at zero until you generate one. <a href="https://docs.serv00.com/SSL/">Source</a>: docs.serv00.com, read 26 December 2026.</div></details></figcaption>
 </figure>
 
 <p>Ports work the same way: you reserve a number between 1024 and 64000 for TCP or UDP in the panel, or with <code>devil port add</code>, and that is how a Node.js or Python app gets a public door. Three ports is the whole allowance, so plan before you reserve.</p>
 
 <figure>
   <img src="../assets/sv/05-ports.png" alt="Serv00 Add port screen with port number, port type and description fields">
-  <figcaption>Reserving a port in the panel, from Serv00's documentation. <a href="https://docs.serv00.com/Port_reservation/">Source</a>: docs.serv00.com, read 26 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Reserving a port in the panel, from Serv00's documentation. <a href="https://docs.serv00.com/Port_reservation/">Source</a>: docs.serv00.com, read 26 December 2026.</div></details></figcaption>
 </figure>
 
 <h2>The rules that cost people their accounts</h2>

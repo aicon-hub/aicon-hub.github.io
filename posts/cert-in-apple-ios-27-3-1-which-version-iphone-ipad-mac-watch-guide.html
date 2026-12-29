@@ -84,7 +84,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head><body>
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/><link rel="stylesheet" href="/assets/caption-collapse.css"/>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -98,19 +99,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/ap/01-certin.png" alt="CERT-In advisory CIAD-2026-0067 page headed Multiple Vulnerabilities in Apple Products, original issue date December 21 2026, severity rating High">
-  <figcaption>The advisory as published. <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0067">Source</a>: cert-in.org.in, CIAD-2026-0067, issued 21 December 2026, read 29 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The advisory as published. <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0067">Source</a>: cert-in.org.in, CIAD-2026-0067, issued 21 December 2026, read 29 December 2026.</div></details></figcaption>
 </figure>
 
-<div class="checked">
-  <h2>What AiCoN checked</h2>
-  <ul>
-    <li>CERT-In advisory CIAD-2026-0067, issued 21 December 2026 and read on 29 December 2026: the severity rating, the list of affected software and versions, the components named, the ways the vulnerabilities can be triggered, and the solution it gives, which is to apply Apple's updates.</li>
-    <li>Apple's own security releases page, support.apple.com/en-us/100100, read 29 December 2026: the versions it calls current, and the release table dated 21 December 2026 that maps each version to the devices that can install it.</li>
-    <li>Apple's security note for iOS 27.3.1 and iPadOS 27.3.1, support.apple.com/en-us/150281, dated 21 December 2026: the entries it lists and the components they sit in.</li>
-    <li>Where the two official pages disagree: CERT-In names 27.3 as the fix, Apple's current build is 27.3.1. Both are right for their date. Apple's release list is newer and it governs, so the version to reach is 27.3.1 or later, not 27.3.</li>
-    <li>What was not done: no device was updated for this piece, no vulnerability was tested, and nothing here says an attack is going on. CERT-In rates the risk high and lists no known exploitation, and Apple's notes describe the issues without saying they were exploited.</li>
-  </ul>
-</div>
 
 <h2>What the advisory actually says</h2>
 
@@ -128,7 +119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/ap/02-applelist.png" alt="Apple security releases page showing the current versions of iOS, iPadOS, macOS, tvOS, watchOS and visionOS as 27.3.1">
-  <figcaption>Apple's own page, which calls 27.3.1 the latest for every platform. <a href="https://support.apple.com/en-us/100100">Source</a>: support.apple.com/en-us/100100, read 29 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Apple's own page, which calls 27.3.1 the latest for every platform. <a href="https://support.apple.com/en-us/100100">Source</a>: support.apple.com/en-us/100100, read 29 December 2026.</div></details></figcaption>
 </figure>
 
 <h2>Which version your device should get</h2>
@@ -145,12 +136,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/ap/03-ios2731.png" alt="Apple security note for iOS 27.3.1 and iPadOS 27.3.1, released December 21 2026, listing components such as boringSSL and MobileBackup">
-  <figcaption>The note for the build CERT-In's advisory does not name. <a href="https://support.apple.com/en-us/150281">Source</a>: support.apple.com/en-us/150281, 21 December 2026, read 29 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The note for the build CERT-In's advisory does not name. <a href="https://support.apple.com/en-us/150281">Source</a>: support.apple.com/en-us/150281, 21 December 2026, read 29 December 2026.</div></details></figcaption>
 </figure>
 
 <figure>
   <img src="../assets/ap/04-ipados2675.png" alt="Apple security note for iPadOS 26.7.5, released December 21 2026, for older iPad models">
-  <figcaption>Older iPads are not left out, they get a different number. <a href="https://support.apple.com/en-us/150282">Source</a>: support.apple.com/en-us/150282, 21 December 2026, read 29 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">Older iPads are not left out, they get a different number. <a href="https://support.apple.com/en-us/150282">Source</a>: support.apple.com/en-us/150282, 21 December 2026, read 29 December 2026.</div></details></figcaption>
 </figure>
 
 <h2>How to check, and the one thing you cannot undo</h2>
@@ -161,7 +152,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <figure>
   <img src="../assets/ap/05-update.png" alt="Apple support page headed Update your iPhone or iPad, listing the six steps through Settings, General and Software Update">
-  <figcaption>The steps Apple publishes, with the note that the screen shows the version you have. <a href="https://support.apple.com/en-us/118575">Source</a>: support.apple.com/en-us/118575, read 29 December 2026.</figcaption>
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The steps Apple publishes, with the note that the screen shows the version you have. <a href="https://support.apple.com/en-us/118575">Source</a>: support.apple.com/en-us/118575, read 29 December 2026.</div></details></figcaption>
 </figure>
 
 <h2>What this means for you, without the drama</h2>

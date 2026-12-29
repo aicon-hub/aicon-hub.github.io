@@ -1,0 +1,33 @@
+/* Caption collapse and the removed checked block, 29 December 2026.
+   Captions sit behind a native details row so the text stays in the page. */
+.post figcaption, .official-step figcaption { padding: 0; }
+.cap-d { display: block; }
+.cap-d > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .86rem;
+  line-height: 1.5;
+  opacity: .8;
+}
+.cap-d > summary::-webkit-details-marker { display: none; }
+.cap-d > summary::marker { content: ""; }
+.cap-chev {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.cap-d[open] .cap-chev { transform: rotate(-135deg); }
+.cap-body { margin-top: 8px; }
+.cap-body a { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .cap-chev { transition: none; }
+}
