@@ -165,6 +165,10 @@ def main(argv):
     add('twitter:image', bool(tw and tw.group(1).startswith('https://')), tw.group(1)[:80] if tw else 'missing')
     add('twitter:card', bool(card and card.group(1) == 'summary_large_image'), card.group(1) if card else 'missing')
     add('description meta', 'name="description" content="' in raw)
+    mdesc = re.search(r'<meta (?:name="description" content="([^"]*)"|content="([^"]*)" name="description")', raw)
+    dlen = len((mdesc.group(1) or mdesc.group(2)) if mdesc else '')
+    add('description under the build limit', 0 < dlen <= 220,
+        f'{dlen} characters; scripts/build-pages.py cuts anything over 220 at the last sentence end, so the tail never reaches the served meta description')
     add('JSON-LD Article', '"@type": "Article"' in raw or '"@type":"Article"' in raw)
     kind, reason = post_kind(raw, flags)
     print('Post kind: ' + kind + ' (' + reason + ')')
