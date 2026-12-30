@@ -1,7 +1,9 @@
 {
   "post_id": "gd-20261230-2100b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52781591775",
-  "message_ids": []
+  "message_ids": [
+    956
+  ]
 }
