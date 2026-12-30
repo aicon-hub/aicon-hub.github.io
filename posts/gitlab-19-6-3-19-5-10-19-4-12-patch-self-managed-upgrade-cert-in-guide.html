@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en-IN"><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y0GM7VRQNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y0GM7VRQNW');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M235QTGB');</script>
+<!-- End Google Tag Manager -->
+<script src="../assets/2026/theme.js?v=20261114r1"></script>
+
+
+
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The GitLab patch that shipped on 9 December, and the warning that arrived on the 24th | AiCoN</title>
+<meta name="description" content="GitLab fixed it on 9 December and CERT-In rated it HIGH on 24 December. What self-managed installs need, the two High items, and why an old instance carries more of the list."/>
+<link rel="canonical" href="https://aicon-hub.github.io/posts/gitlab-19-6-3-19-5-10-19-4-12-patch-self-managed-upgrade-cert-in-guide.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="AiCoN"/>
+<meta property="og:title" content="The GitLab patch that shipped on 9 December, and the warning that arrived on the 24th"/>
+<meta property="og:description" content="GitLab fixed it on 9 December and CERT-In rated it HIGH on 24 December. What self-managed installs need, the two High items, and why an old instance carries more of the list."/>
+<meta property="og:url" content="https://aicon-hub.github.io/posts/gitlab-19-6-3-19-5-10-19-4-12-patch-self-managed-upgrade-cert-in-guide.html"/>
+<meta property="og:image" content="https://aicon-hub.github.io/assets/gl27/01-release.png"/>
+<meta property="og:image:alt" content="GitLab patch release page for 19.6.3, 19.5.10 and 19.4.12, released 9 December 2026, recommending that all self-managed installations upgrade immediately, noting GitLab.com is already patched and GitLab Dedicated customers need take no action, and explaining that issue details are published 90 days after the release"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="The GitLab patch that shipped on 9 December, and the warning that arrived on the 24th"/>
+<meta name="twitter:description" content="GitLab fixed it on 9 December and CERT-In rated it HIGH on 24 December. What self-managed installs need, the two High items, and why an old instance carries more of the list."/>
+<meta name="twitter:image" content="https://aicon-hub.github.io/assets/gl27/01-release.png"/>
+<meta property="article:published_time" content="2026-12-31"/>
+<meta property="article:modified_time" content="2026-12-31"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The GitLab patch that shipped on 9 December, and the warning that arrived on the 24th", "description": "GitLab fixed it on 9 December and CERT-In rated it HIGH on 24 December. What self-managed installs need, the two High items, and why an old instance carries more of the list.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en-IN", "mainEntityOfPage": "https://aicon-hub.github.io/posts/gitlab-19-6-3-19-5-10-19-4-12-patch-self-managed-upgrade-cert-in-guide.html", "author": {"@type": "Organization", "name": "AiCoN"}, "publisher": {"@type": "Organization", "name": "AiCoN"}, "image": "https://aicon-hub.github.io/assets/gl27/01-release.png"}</script>
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+
+<link href="../assets/2026/aicon-2026.css?v=20261105tiles1" rel="stylesheet"/>
+<script defer src="../assets/2026/aicon-2026.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/2026/authors.css?v=20261105authors1"/><link rel="stylesheet" href="/assets/2026/app-mode.css?v=20261106app9"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#FF6B2C"/><link rel="stylesheet" href="/assets/2026/app-promo.css?v=20261106promo1"/><script>(function(){try{var q=location.search,ua=navigator.userAgent||"";var inApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]preview-app=1/.test(q)||!!(window.AiCoNNativeBridge&&window.AiCoNNativeBridge.getVersion);var dis=false;try{dis=localStorage.getItem("aicon-app-promo-dismissed")==="1";}catch(e){}if(!inApp&&!dis&&(/Android/i.test(ua)||/[?&]promo=1/.test(q)))document.documentElement.classList.add("app-promo-on");}catch(e){}})();</script><link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/2026/editorial.css?v=20261119footer"/><script defer src="/assets/2026/editorial.js?v=20261119a"></script><link rel="stylesheet" href="/assets/2026/edition-20261119.css?v=20261119b"/><link rel="stylesheet" href="/assets/funded-discovery.css?v=20261127preview"/></head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-M235QTGB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header"><div class="shell header-row"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav id="mainnav" aria-label="Main"><a href="/funded/">Funded Abroad</a><a href="../posts/index.html">Guides</a><a href="../index.html#explore">Topics</a><a href="../index.html#closing">Deadlines</a><a href="https://aicon-hub.github.io/posts/about-aicon.html">About</a><button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button><a class="button primary nav-cta" href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">Join WhatsApp</a></nav></div></header>
+<main class="wrap">
+<article class="post"><span class="chip">SECURITY</span><h1>The GitLab patch that shipped on 9 December, and the warning that arrived on the 24th</h1>
+<p class="meta">By <a class="byline-link" href="../authors/muhammed-salman.html">Muhammed Salman</a> | Published 31 December 2026 | Sources checked 30 December 2026</p>
+
+<p class="lead">GitLab released versions 19.6.3, 19.5.10 and 19.4.12 on 9 December 2026, and its release page asks every self-managed installation to upgrade immediately. India's CERT-In issued its own vulnerability note on the same problem fifteen days later, on 24 December, rated HIGH. If your team waits for the advisory, it is already two weeks behind the fix, which is the argument for watching the vendor rather than the notice. Anyone on GitLab.com or GitLab Dedicated does not need to act, because both are already running the patched version.</p>
+
+<figure>
+  <img src="../assets/gl27/01-release.png" alt="GitLab patch release page for 19.6.3, 19.5.10 and 19.4.12, released 9 December 2026, recommending that all self-managed installations upgrade immediately, noting GitLab.com is already patched and GitLab Dedicated customers need take no action, and explaining that issue details are published 90 days after the release">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The vendor's own page, dated 9 December 2026, with the two-week head start on the advisory. <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/">Source</a>: GitLab Docs, GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12, read 30 December 2026.</div></details></figcaption>
+</figure>
+
+<h2>What CERT-In added</h2>
+
+<p>The CERT-In note numbers the problem CIVN-2026-0630, dates it 24 December 2026, rates it HIGH and lists the affected range as versions before 19.4.12, 19.5.10 and 19.6.3. Its description names the kinds of weakness involved, improper authorization, improper authentication and insufficient input validation, and says a remote attacker could exploit them with a specially crafted request. Its fix is the same one GitLab published, and it links to the vendor page rather than restating the versions.</p>
+
+<figure>
+  <img src="../assets/gl27/06-advisory.png" alt="CERT-In Vulnerability Note CIVN-2026-0630 titled Multiple Vulnerabilities in GitLab Community Edition (CE) and Enterprise Edition (EE), original issue date 24 December 2026, severity rating HIGH, affected versions before 19.4.12, 19.5.10 and 19.6.3">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The advisory header: note number, date, rating and affected range. <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&amp;VLCODE=CIVN-2026-0630">Source</a>: CERT-In Vulnerability Note CIVN-2026-0630, 24 December 2026.</div></details></figcaption>
+</figure>
+
+<h2>The two that matter most</h2>
+
+<p>GitLab's page lists two High items, and the first is the one to read carefully. CVE-2026-109113 is an incorrect authorization issue in merge request pipelines with a CVSS score of 8.5, affecting all versions from 18.1 before 19.4.12, 19.5 before 19.5.10 and 19.6 before 19.6.3. In GitLab's words, it could have allowed an authenticated user to run code in merge request pipelines with access to secrets and runners reserved for protected branches. That is the difference between a nuisance bug and a path to the credentials your release process depends on.</p>
+
+<figure>
+  <img src="../assets/gl27/04-cve109113.png" alt="GitLab patch release detail for CVE-2026-109113, an incorrect authorization issue in merge request pipelines, described as possibly allowing an authenticated user to run code in merge request pipelines with access to secrets and runners reserved for protected branches, with impacted versions from 18.1 and a CVSS score of 8.5">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The High item with the widest blast radius. <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/">Source</a>: GitLab Docs, read 30 December 2026.</div></details></figcaption>
+</figure>
+
+<p>The second High item, CVE-2026-137111, is an incorrect authorization issue in composite identity, CVSS 7.6, from 18.4 onwards. GitLab says a composite identity token could run pipelines on protected branches and tags that its service account was not permitted to use. This one was found internally rather than reported from outside.</p>
+
+<h2>Older installations carry more of it</h2>
+
+<p>Two of the denial of service fixes reach back much further than the High items. CVE-2026-137112, excessive memory use in outbound HTTP requests, affects every version from 2.1 before the patched releases. CVE-2026-1006, resource exhaustion when rendering snippets, affects every version from 12.8. Both are rated Medium at CVSS 6.5, and both are fixed by the same upgrade. An instance that has been running untouched for years is not safer for it; it simply has more of the list outstanding.</p>
+
+<figure>
+  <img src="../assets/gl27/05-dos.png" alt="GitLab patch release detail for CVE-2026-137112, a denial of service issue in outbound HTTP requests described as excessive memory consumption from external servers, with impacted versions from 2.1 before 19.4.12, 19.5.10 and 19.6.3, and a CVSS score of 6.5">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">A Medium fix that covers every version back to 2.1. <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/">Source</a>: GitLab Docs, read 30 December 2026.</div></details></figcaption>
+</figure>
+
+<h2>What to do tonight</h2>
+
+<p>GitLab's recommended action is short: upgrade every affected installation to the latest version as soon as possible, and where the page does not name a deployment type, it means all of them, omnibus, source and helm chart alike. The page also explains the cadence you can plan around, with scheduled patch releases twice a month on the second and fourth Wednesdays and ad-hoc critical patches in between. If you cannot upgrade tonight, the useful move is to know which version you are on and to restrict who can reach the instance, because the issue details stay private for 90 days after the release, so the public exploit conversation has not started yet.</p>
+
+<figure>
+  <img src="../assets/gl27/02-action.png" alt="GitLab patch release Recommended Action section strongly recommending that all installations running an affected version are upgraded to the latest version as soon as possible, and noting that when no deployment type is mentioned all types are affected">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The instruction, and the line that makes it cover every deployment type. <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/">Source</a>: GitLab Docs, read 30 December 2026.</div></details></figcaption>
+</figure>
+
+<h2>The full list</h2>
+
+<p>The patch release carries far more than the four items above. The table on the release page runs from the two High items through Medium fixes in snippets, scan execution policies, CRM contacts, file uploads, Kroki, request handling, email notifications, GitLab Pages, GitLab for Slack, the Duo Agent Platform, Duo settings, Duo access rules, issues, deployment approvals, epics, Compliance Frameworks, merge request discussions and customer relations group migration, down to Low items in pull mirroring, Group Milestones, protected branches, merge request to do items, to do items and Duo automations. The CERT-In note lists the CVE identifiers for the set.</p>
+
+<figure>
+  <img src="../assets/gl27/03-table.png" alt="GitLab patch release table of security fixes with the Title and Severity columns, showing the two High incorrect authorization items in merge request pipelines and composite identity, followed by Medium denial of service items in outbound HTTP requests and snippets">
+  <figcaption><details class="cap-d"><summary>Description and source<span class="cap-chev" aria-hidden="true"></span></summary><div class="cap-body">The top of the fixes table, with the two High rows. <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/">Source</a>: GitLab Docs, read 30 December 2026.</div></details></figcaption>
+</figure>
+
+<h2>Limits</h2>
+
+<p class="limits">Limits of this post: it reads the CERT-In vulnerability note CIVN-2026-0630 and GitLab's patch release page for 19.6.3, 19.5.10 and 19.4.12, both checked on 30 December 2026. No GitLab instance was upgraded or tested for this post, and no exploit was attempted. The CVSS scores and impacted version ranges are quoted from GitLab's page, not recalculated. The CERT-In note does not add technical detail beyond the vendor's, so nothing here comes from it alone. Whether your own installation is affected depends on the version you run, and GitLab's page includes a section on finding your GitLab version. This post describes the fix and the risk; it does not claim any instance is safe because it was patched, and it does not cover the Low items one by one.</p>
+
+<p class="src">Sources: CERT-In Vulnerability Note CIVN-2026-0630, Multiple Vulnerabilities in GitLab Community Edition (CE) and Enterprise Edition (EE), 24 December 2026, https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&amp;VLCODE=CIVN-2026-0630. GitLab Docs, GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12, 9 December 2026, https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/. Explainer by AiCoN, not a government publication.</p>
+</article>
+
+<div class="aicon-engage" id="aicon-engage">
+<button type="button" class="aicon-like" id="aicon-like" aria-pressed="false" aria-label="Like this guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> <span id="aicon-like-count"></span></button>
+<a class="aicon-discuss" href="https://t.me/aiconictalks" target="_blank" rel="noopener">Discuss on Telegram</a>
+</div>
+<style>.aicon-engage{display:flex;gap:10px;align-items:center;margin:28px 0;flex-wrap:wrap}.aicon-like{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#c2410c;font:inherit;cursor:pointer}.aicon-like[aria-pressed="true"]{background:#ea580c;border-color:#ea580c;color:#fff}.aicon-discuss{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#ea580c;color:#fff;text-decoration:none;font:inherit}.aicon-discuss:hover{background:#c2410c}@media (prefers-color-scheme:dark){.aicon-like{background:#181818;border-color:#333;color:#fb923c}.aicon-like[aria-pressed="true"]{background:#ea580c;color:#fff;border-color:#ea580c}}</style>
+<script>(function(){var API="https://aicon-likes.aicon4tech.workers.dev";var slug=location.pathname.split("/").pop().replace(/\.html$/,"");if(!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))return;var btn=document.getElementById("aicon-like"),out=document.getElementById("aicon-like-count");if(!btn||!out)return;var key="aicon-liked:"+slug,liked=false;try{liked=localStorage.getItem(key)==="1"}catch(e){}
+function paint(n){out.textContent=n==null?"":String(n);btn.setAttribute("aria-pressed",liked?"true":"false")}
+paint(null);
+fetch(API+"/api/likes?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){paint(typeof j.count==="number"?j.count:0)}).catch(function(){});
+btn.addEventListener("click",function(){var cur=parseInt(out.textContent||"0",10)||0;liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(Math.max(0,cur+(liked?1:-1)));
+fetch(API+(liked?"/api/like":"/api/unlike"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(j){if(typeof j.count==="number")paint(j.count)}).catch(function(){liked=!liked;try{localStorage.setItem(key,liked?"1":"0")}catch(e){}paint(cur)})});})();</script>
+<footer class="site-footer" id="contact"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="logo" href="../index.html">Ai<span>C</span>oN</a><p>Your Trusted Tech Companion.<br/>Every guide shows what we checked, and what we could not confirm.</p></div><div><h3>Explore</h3><ul><li><a href="../posts/index.html">All guides</a></li><li><a href="../index.html#explore">Topics</a></li><li><a href="../index.html#closing">Deadlines</a></li></ul></div><div><h3>AiCoN</h3><ul><li><a href="https://aicon-hub.github.io/posts/about-aicon.html">About AiCoN</a></li><li><a href="../index.html#checks">How we check</a></li><li><a href="mailto:aicon4tech@gmail.com">Contact</a></li><li><a href="https://github.com/aicon-hub/aicon-hub.github.io/releases">Get the app</a></li><li><a href="../authors/">Authors</a></li><li><a href="../write/">Write for AiCoN</a></li></ul></div><div><h3>Follow</h3><ul><li><a href="https://whatsapp.com/channel/0029VawGIGTD38CRJde0fl1c">WhatsApp channel</a></li><li><a href="https://t.me/AiCoN4tech">Telegram</a></li><li><a href="https://icon4tech.blogspot.com">Blog (older posts)</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 AiCoN</small><div class="footer-mail"><a href="mailto:aicon4tech@proton.me">aicon4tech@proton.me</a><a href="mailto:aicon4tech@gmail.com">aicon4tech@gmail.com</a></div><a class="to-top" href="#" data-to-top>Back to top ↑</a></div></div><div class="fd-footer"><a href="/funded/">Funded Abroad</a> · Official programmes for Indians</div></footer><script defer src="/assets/2026/app-mode.js?v=20261106app9"></script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})}</script></body></html>
