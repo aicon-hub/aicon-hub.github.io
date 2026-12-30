@@ -101,3 +101,34 @@ leftovers from before it was applied.
 
 Kept, not removed. Storage is not tight, and one of them may be the only copy of an image an older
 post still links to from outside the repo. Owner's call on 30 December: leave them.
+
+## Item 3 status, 30 December 2026
+
+The census above is what was found on the branch. Since then this has gone live on main:
+
+- Wave 1, `ddba0ac` and `c2571c5`: the 22 series pages. Each got `aicon-2026.css`, `data-theme="light"`,
+  the shell header without the theme toggle, the standard footer, and the old header and footer CSS
+  rules removed from its inline `<style>`. `c2571c5` restored the standard footer's gmail address
+  verbatim after the first pass had dropped it.
+- Footer fixes, `0728057` and `ec17888`: one-column footer grid under 560px, the page's own floating
+  up-arrow hidden where the footer already carries a to-top, and 56px of bottom padding under the
+  footer on phones.
+- Wave 2, `560201a`: the 12 pages listed as having no header element under `posts/` are all
+  meta-refresh redirect stubs of 10 to 49 words, so nothing was added to them. The wave was done on
+  the three pages that genuinely had neither header nor footer, `privacy.html`, `terms.html` and
+  `write/style-rules.html`, each with the shell header and footer, `aicon-2026.css`,
+  `data-theme="light"` and a small article container block, since they had no content styling at all.
+- Backups for both waves are in `backups/2026-12-30/wave1/` and `backups/2026-12-30/wave2/`,
+  committed in `b22e0ba`.
+
+Cache-bust note: the build pins the stylesheet query string, so an edit to a stylesheet does not
+reach readers until that string changes. `ec17888` bumped `editorial.css?v=` to `20261230footer` in
+`scripts/build-pages.py`. Any later edit to `editorial.css` needs the same bump, or the change stays
+invisible on the live site.
+
+Wave 3, the 699 legacy pages, is not pushed. One sample has the treatment applied locally for the
+owner to judge: `posts/winter-research-admissions-2026-27-iit-ms-mtech-research-guide.html`. What it
+changes beyond the header strip, measured at 360px: figures widen from 240px to 320px, the byline
+drops from one 16px orange line to a red author link over an 11px grey date line, h1 weight 700 to
+600, list items 15px to 16px, paragraph line-height 28 to 29.6, h3 18px to 20px. Nothing from wave 3
+goes live until the owner decides.
