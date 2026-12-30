@@ -168,6 +168,31 @@ def render_funded():
  page.write_text(text)
 
 
+def stamp_card_dates():
+ """Put the publish date on every listing card that lacks one.
+
+ A post-card carries media, chip, title and summary but no date line, so the
+ library shows dates on older guide-cards and none on the newest cards. The date
+ comes from the linked guide's own article:published_time, which is the publish
+ date, not a date inside the artwork or the alt text.
+ """
+ MON=['January','February','March','April','May','June','July','August','September','October','November','December']
+ idx=OUT/'posts'/'index.html'
+ text=idx.read_text()
+ def fix(m):
+  art=m.group(0)
+  if '<small' in art:return art
+  hm=re.search(r'class="card-link"\s+href=["\x27]([^"\x27]+)["\x27]',art)
+  if not hm:return art
+  page=OUT/'posts'/hm.group(1).split('/')[-1]
+  if not page.exists():return art
+  dm=re.search(r'<meta property="article:published_time" content="(\d{4})-(\d{2})-(\d{2})',page.read_text(encoding='utf-8'))
+  if not dm:return art
+  label='%d %s %s'%(int(dm.group(3)),MON[int(dm.group(2))-1],dm.group(1))
+  return art.replace('</span>','</span><div class="guide-meta"><small>'+label+'</small></div>',1)
+ out=re.sub(r'<article class="post-card">.*?</article>',fix,text,flags=re.S)
+ if out!=text:idx.write_text(out)
+
 def refresh_home():
  from datetime import datetime
  from zoneinfo import ZoneInfo
@@ -442,6 +467,7 @@ def main():
  from editorial import enrich
  enrich(OUT)
  render_funded()
+ stamp_card_dates()
  refresh_home()
  from remote_media import apply
  apply(OUT)
