@@ -1,7 +1,9 @@
 {
   "post_id": "rbi-fx-charges-text-0600",
   "article_url": "https://aicon-hub.github.io/posts/rbi-cross-border-remittance-charges-disclosure-15-january-2027-guide.html",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52646802014",
-  "message_ids": []
+  "message_ids": [
+    922
+  ]
 }
