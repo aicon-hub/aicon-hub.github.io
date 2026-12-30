@@ -20,3 +20,9 @@ header.site-header,header.top{background:var(--bg)!important}
 
 /* Keep contact addresses distinct in every shell. */
 .site-footer .footer-mail{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:8px;align-items:center}.site-footer .footer-mail a{display:inline-block;max-width:100%;overflow-wrap:anywhere}@media(max-width:640px){.site-footer .footer-mail{flex-direction:column;align-items:flex-start}}
+
+/* Footer tidy, 30 December 2026: one column on phones so every link block is flush left,
+   and one back-to-top affordance per page: the footer pill wins, the floating arrow goes. */
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:22px}.footer-brand{grid-column:auto}}
+body:has(.site-footer .to-top) .back-top{display:none!important}
+@media(max-width:640px){.site-footer{padding-bottom:56px}}
