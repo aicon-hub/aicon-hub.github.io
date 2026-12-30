@@ -78,3 +78,26 @@ Proposed order, for review before anything is changed:
 
 Nothing in this item has been changed on the branch yet, because every option changes pages the
 owner will see and the census is what he needs to pick between them.
+
+## Asset folders with no page (recorded 30 December 2026)
+
+Found while checking a report that `assets/gl/poster-square-1080.png` was a stale copy of the
+Google Lens poster. It is not: `assets/gl/` is the Gemini Live post's folder
+(`posts/gemini-live-proactive-agent-background-tasks-india-guide.html`, five figures, og:image and
+card thumbnail `01-live-pill.png`, posters 87,962 bytes). The Lens post lives in `assets/ln/`, whose
+poster is 70,978 bytes, sha256 300f7597. Nothing in `assets/gl/` was removed.
+
+21 folders under `assets/` are referenced by no tracked file in the repo, 74 files in all. Checked
+with a plain search for `assets/<folder>/` across every file except `_site/`. File counts in brackets:
+
+claude56 (2), cyber-safe-yuva-2026 (2), eg26 (5), gconn26 (2), geminititanium (1), helium26 (2),
+ilovepdf-breach-2026 (2), imd27 (8), isro-start-2027 (2), jago26 (6), koya-fresh-2026 (2),
+mandahasam (2), onemillionprompters (1), pratiksha26 (6), research-visuals (2), science-next-2027 (2),
+serv00 (2), ss (8), tata-merit26 (7), telegram-news26 (1), vidyasamunnathi26 (9).
+
+Each reads as the asset folder of a post whose page was removed without the folder going with it. The
+removal rule now takes the page, its own asset folder, its card and its sitemap entry, so these are
+leftovers from before it was applied.
+
+Kept, not removed. Storage is not tight, and one of them may be the only copy of an image an older
+post still links to from outside the repo. Owner's call on 30 December: leave them.
