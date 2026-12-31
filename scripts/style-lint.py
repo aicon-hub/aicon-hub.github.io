@@ -120,6 +120,8 @@ def lint(path):
     text, raw = text_of(path)
     low = text.lower()
     fails = []
+    # A source's own words are quoted verbatim, so our style rules do not edit them.
+    quoted = [(m.start(), m.end()) for m in re.finditer(r'"[^"\n]{1,400}"', text)]
     for word, fix in WORDS.items():
         for m in re.finditer(r'\b' + re.escape(word) + r'\w*', low):
             a = m.start()
@@ -134,6 +136,9 @@ def lint(path):
             proper = bool(re.search(r'[A-Z][a-z]+\s+' + re.escape(matched), around)) or (
                 len(matched.split()) > 1 and matched == matched.title())
             inside_capitalised = text[m.start()].isupper() and len(matched) > len(word)
+            if any(qs <= m.start() < qe for qs, qe in quoted):
+                # Inside quotation marks: the words belong to the source, not to us.
+                continue
             if '@' in token or '/' in token or '@' in around or '/' in around or proper or inside_capitalised:
                 # A company's programme name, its email address and its URL are not style.
                 continue
