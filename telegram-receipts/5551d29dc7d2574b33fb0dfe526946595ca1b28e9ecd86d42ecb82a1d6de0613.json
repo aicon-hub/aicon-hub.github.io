@@ -1,7 +1,9 @@
 {
   "post_id": "git31a",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "52879486508",
-  "message_ids": []
+  "message_ids": [
+    965
+  ]
 }
