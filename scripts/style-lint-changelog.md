@@ -18,17 +18,23 @@ This file exists because a rule that keeps getting narrowed is a rule nobody can
 
 ## 2026-12-31, 451180b: vague authority stops firing on an absent claim
 
-- **Rule**: `many users` was a bare alternative in the vague-authority pattern, so any mention of it failed. It now fires only when the users are made to say or do something: many users say, believe, report, prefer, find, think, agree, expect. `users report` and the experts, studies, research and widely parts are unchanged.
+- **Rule**: `many users` was a bare alternative in the vague-authority pattern, so any mention of it failed. It now fires only when the users are made to say or do something: `many users say, believe, report, prefer, find, think, agree, expect`. `users report` and the experts, studies, research and widely parts are unchanged.
 - **Why**: a security post wrote "the note does not say how many users were affected", which asserts that no such claim exists. The rule is there to catch a quantity attributed to nobody, not the word users.
 - **Asked by**: main, after I had worked around it by changing the page's wording: "Fix the lint, not the prose."
+
+## 2026-12-31, this commit: a code span names a rule, so it is not prose
+
+- **Rule**: the shape patterns skip the same spans the word list already skips, and both now skip text inside backticks as well as text inside straight double quotes.
+- **Why**: the changelog itself failed the gate, because describing a rule means naming its pattern. A document about the rules cannot be written in prose that never mentions them. The same applies to any page that quotes a source's sentence containing one of the shapes.
+- **Asked by**: main, on the record-keeping ask: "keep a short changelog of rule changes with the reason for each, so a year of narrowing does not quietly turn the gate into something nobody can explain." The file could not be kept without this.
 
 ## Rules as they stand on 31 December 2026
 
 Recorded here so a later narrowing can be read against the state it changed.
 
-- **Word list**: the AI-slop vocabulary in `write/style-rules.md`, roughly sixty phrases, each with a plain replacement in the third column. Exempt when the phrase is part of a company or programme name, an email address, a URL, a capitalised title, or now a quoted passage.
-- **Shape patterns**: not just X but Y; it is not X, it is Y; trailing -ing judgement; vague authority; stacked hedge; summary opener; outline ending.
+- **Word list**: the AI-slop vocabulary in `write/style-rules.md`, roughly sixty phrases, each with a plain replacement in the third column. Exempt when the phrase is part of a company or programme name, an email address, a URL, a capitalised title, a quoted passage, or a code span.
+- **Shape patterns**: `not just X but Y`; `it is not X, it is Y`; trailing -ing judgement; `vague authority`; `stacked hedge`; summary opener; outline ending. Exempt inside quotes and code spans, as above.
 - **Punctuation**: em dash, curly double and single quotes, curly apostrophe, ellipsis character.
 - **Headings**: no emoji or symbol as the first character of an h2 or h3.
 
-Anything not listed here has never been narrowed or widened since the file was created on 29 December 2026.
+The gate is run on pages and on the notes that go with them. It is not run on `write/style-rules.md`, which has to show the bad wording to define it.

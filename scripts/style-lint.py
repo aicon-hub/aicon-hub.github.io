@@ -121,7 +121,9 @@ def lint(path):
     low = text.lower()
     fails = []
     # A source's own words are quoted verbatim, so our style rules do not edit them.
+    # A code span names a rule or a pattern, so it is a reference too, not prose.
     quoted = [(m.start(), m.end()) for m in re.finditer(r'"[^"\n]{1,400}"', text)]
+    quoted += [(m.start(), m.end()) for m in re.finditer(r'`[^`\n]{1,300}`', text)]
     for word, fix in WORDS.items():
         for m in re.finditer(r'\b' + re.escape(word) + r'\w*', low):
             a = m.start()
@@ -145,6 +147,9 @@ def lint(path):
             fails.append((word, 'word', fix, sentence_around(text, m.start(), m.end())))
     for name, pat in SHAPES:
         for m in re.finditer(pat, text, re.I):
+            if any(qs <= m.start() < qe for qs, qe in quoted):
+                # Same reasoning as the word list: a source's words, or a named pattern, are not ours to edit.
+                continue
             fails.append((name, 'shape', 'rewrite as one plain statement', sentence_around(text, m.start(), m.end())))
     for name, ch in PUNCT:
         n = raw.count(ch)
