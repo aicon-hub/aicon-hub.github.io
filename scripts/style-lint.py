@@ -79,7 +79,10 @@ SHAPES = [
     ('not just X but Y', r'\bnot (just|only)\b[^.!?]{1,80}\bbut\b'),
     ('it is not X, it is Y', r"\b(isn'?t|is not) (just|merely)\b[^.!?]{1,80}\bit'?s\b"),
     ('trailing -ing judgement', r',\s+(highlighting|underscoring|emphasizing|showcasing|reflecting|demonstrating|signalling|signaling|cementing|solidifying)\b'),
-    ('vague authority', r'\b(experts say|experts believe|analysts say|studies show|studies suggest|research shows|research suggests|many users|users report|it is widely|widely (regarded|considered))\b'),
+    # A quantity or an authority attributed to nobody is the problem. "many users" alone is not:
+    # "the note does not say how many users were affected" asserts the absence of a claim, so the
+    # bare phrase must not fire. It fires only when the users are made to say something.
+    ('vague authority', r'\b(experts say|experts believe|analysts say|studies show|studies suggest|research shows|research suggests|many users (?:say|believe|report|prefer|find|think|agree|expect)|users report|it is widely|widely (regarded|considered))\b'),
     ('stacked hedge', r'\b(could potentially|may potentially|might potentially|it is possible that|is likely to|are likely to)\b'),
     ('summary opener', r"\b(in this (article|guide|post),? we (will|'ll)|let us dive|let's dive in|by the end of this (article|guide|post) you)"),
     ('outline ending', r'\b(despite (these|its) [^.]{0,40},[^.]{0,80}(promise|potential|future|years ahead)|future prospects)\b'),
