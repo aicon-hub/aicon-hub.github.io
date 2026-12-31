@@ -1,7 +1,9 @@
 {
   "post_id": "pf31b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "53017550140",
-  "message_ids": []
+  "message_ids": [
+    1002
+  ]
 }
