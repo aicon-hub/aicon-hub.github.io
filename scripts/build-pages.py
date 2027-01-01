@@ -478,7 +478,7 @@ def main():
   text,rec=transform(path.read_text(),str(path.relative_to(OUT)))
   if rec:
    path.write_text(text)
-   if 'template' not in path.name and path.name!='about-aicon.html':audit.append(rec)
+   if path.name not in DRAFT_PAGES and path.name!='about-aicon.html':audit.append(rec)
  (OUT/'share-metadata-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2))
  # Remove old local-logo panels before the contents list is generated.
  for page in (OUT/'posts').glob('*.html'):
