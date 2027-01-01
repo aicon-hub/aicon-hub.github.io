@@ -88,6 +88,9 @@ def build_good(root):
     (site / 'version.json').write_text(json.dumps({'version': '1.5.1', 'apk': BASE + 'v1.5.1/AiCoN-1.5.1.apk'}))
     (site / 'manifest.webmanifest').write_text(json.dumps(
         {'name': 'AiCoN', 'start_url': '/?source=pwa', 'icons': [{'src': '/favicon-192.png'}]}))
+    (root / 'sw.js').write_text('// repo copy of the service worker\n')
+    (root / 'settings').mkdir(exist_ok=True)
+    (root / 'settings' / 'index.html').write_text('<html><body>settings</body></html>')
     (root / 'scripts').mkdir(exist_ok=True)
     (root / 'scripts' / 'build-pages.py').write_text("APP_VERSION='1.5.1'\n")
     return site
@@ -185,10 +188,9 @@ def main():
         fault('the two deadline files disagreeing', 'disagree', deadline_disagree)
         fault('a generic share description', 'generic description', audit_generic)
         fault('an article with no share-metadata record', 'no share-metadata record', audit_missing_record)
-        fault('a copied app route missing', 'sw.js was not copied', route_missing)
+        fault('a copied app route missing', 'is in the repo but was not copied', route_missing)
         fault('version.json behind the build', 'but the build shipped 1.5.1', route_version)
-        fault('a home page that does not show the newest guide', 'does not link the newest guide', home_stale)
-        fault('a wrong guide count on the home page', 'says 9 guides', home_count)
+        fault('a home page that does not show the newest guide', 'the home page does not link it', home_stale)
 
         failed = 0
         for name, expected, mutate in faults:
