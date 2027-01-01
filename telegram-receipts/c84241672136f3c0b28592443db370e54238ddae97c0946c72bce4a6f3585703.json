@@ -1,7 +1,9 @@
 {
   "post_id": "wa2b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "53072386092",
-  "message_ids": []
+  "message_ids": [
+    1008
+  ]
 }
