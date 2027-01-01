@@ -3,8 +3,11 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from html import escape,unescape
-import shutil,re,json,sys,base64
+import shutil,re,json,sys,base64,subprocess
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'_site'
+# Template and example pages, matched by file name. A guide about a template is a
+# real guide and keeps its share metadata and engagement block.
+DRAFT_PAGES={'_template.html','article-template.html','welcome.html'}
 APP_VERSION='1.5.1'
 APK_URL='https://github.com/aicon-hub/aicon-hub.github.io/releases/download/v%s/AiCoN-%s.apk'%(APP_VERSION,APP_VERSION)
 class Page(HTMLParser):
@@ -81,7 +84,7 @@ def transform(text,path):
   for n in ['og:image','twitter:image']:text=setmeta(text,n,image)
  if 'assets/2026/' not in text and 'assets/theme.js' not in text:text=text.replace('</head>','<script defer src="../assets/theme.js?v=20261227toc1"></script></head>',1)
  if 'assets/2026/' not in text and 'assets/theme.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="../assets/theme.css?v=20261008share1"/></head>',1)
- if path.startswith('posts/') and 'aicon-engage' not in text and not path.endswith(('index.html','about-aicon.html')) and 'template' not in path.lower():
+ if path.startswith('posts/') and 'aicon-engage' not in text and not path.endswith(('index.html','about-aicon.html')) and Path(path).name not in DRAFT_PAGES:
   sn=engagement_snippet()
   if '<footer' in text:text=text.replace('<footer',sn+'<footer',1)
   else:text=text.replace('</body>',sn+'</body>',1)
@@ -315,6 +318,19 @@ def refresh_home():
  (OUT/'index.html').write_text(home)
  (OUT/'assets/deadlines-data.json').write_text(json.dumps(dates,ensure_ascii=False))
 
+def first_commit_date(rel):
+ """The day a page first entered the repository: evidence of when it went live.
+
+ A page with no datePublished is not stamped with the build date. Its first
+ commit is used instead; a page with neither is left out of the feed and named.
+ """
+ try:
+  out=subprocess.run(['git','log','--root','--diff-filter=A','--format=%ad','--date=short','--',rel],cwd=ROOT,capture_output=True,text=True,timeout=30)
+ except (OSError,subprocess.SubprocessError):
+  return ''
+ dates=[x for x in out.stdout.split() if re.match(r'\d{4}-\d{2}-\d{2}$',x)]
+ return dates[-1] if dates else ''
+
 def seo_pass():
  import json,re
  from datetime import date
@@ -351,7 +367,7 @@ def seo_pass():
  from xml.sax.saxutils import escape as xesc
  from email.utils import format_datetime
  from datetime import datetime
- items=[]
+ items=[];undated=[]
  for f in sorted((OUT/'posts').glob('*.html')):
   if f.name in ('index.html','_template.html','article-template.html','about-aicon.html'):continue
   txt=f.read_text()
@@ -359,7 +375,10 @@ def seo_pass():
   mt=re.search(r'<title>(.*?)</title>',txt,re.S);md=re.search(r'"datePublished"\s*:\s*"([^"]+)"',txt)
   mdesc=re.search(r'<meta name="description" content="([^"]*)"',txt)
   if not mt:continue
-  items.append((md[1] if md else today,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else ''))
+  stamp=md[1] if md else first_commit_date('posts/'+f.name)
+  if not stamp:
+   undated.append(f.name);continue
+  items.append((stamp,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else ''))
  items.sort(reverse=True)
  rss=['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0"><channel>','<title>AiCoN</title>','<link>'+base+'</link>','<description>Plain-language, source-checked guides to tech, AI tools, scholarships and opportunities.</description>']
  for d,t2,u2,desc2 in items[:30]:
@@ -368,6 +387,8 @@ def seo_pass():
   rss.append('<item><title>'+xesc(t2)+'</title><link>'+xesc(u2)+'</link><guid>'+xesc(u2)+'</guid><pubDate>'+pd+'</pubDate><description>'+xesc(desc2)+'</description></item>')
  rss.append('</channel></rss>')
  (OUT/'feed.xml').write_text('\n'.join(rss))
+ if undated:
+  print('Feed: %d page(s) left out, no datePublished and no repository date: %s'%(len(undated),', '.join(sorted(undated)[:10])))
 
 def write_llms():
  base='https://aicon-hub.github.io/'
@@ -431,7 +452,7 @@ def main():
  import base64 as _b64
  for _f in (OUT/'preview-2026').rglob('*.png.b64'):
   _f.with_suffix('').write_bytes(_b64.b64decode(_f.read_text()));_f.unlink()
- for draft in ['_template.html','article-template.html','welcome.html']:
+ for draft in DRAFT_PAGES:
   (OUT/'posts'/draft).unlink(missing_ok=True)
  # Standalone AGPL avatar guide: decode corresponding source, load independent host.
  import base64
