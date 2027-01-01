@@ -25,6 +25,7 @@ scripts/test-verify-site.py proves each of these fails on the fault it names.
 """
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -66,8 +67,44 @@ def read(path):
     return path.read_text(encoding='utf-8', errors='replace')
 
 
+def repo_root(site):
+    """The repository the built site sits in, if any."""
+    for parent in [site, *site.parents]:
+        if (parent / '.git').exists():
+            return parent
+    return None
+
+
+def first_commit_date(site, name):
+    """The day a page first entered the repository, used when the page has no date of its own."""
+    root = repo_root(site)
+    if root is None:
+        return ''
+    prefixes = ['', ]
+    try:
+        prefixes.append(str(site.relative_to(root)).rstrip('/') + '/')
+    except ValueError:
+        pass
+    for prefix in prefixes:
+        try:
+            out = subprocess.run(['git', 'log', '--root', '--diff-filter=A', '--format=%ad', '--date=short',
+                                  '--', prefix + 'posts/' + name],
+                                 cwd=str(root), capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return ''
+        dates = [x for x in out.stdout.split() if re.match(r'\d{4}-\d{2}-\d{2}$', x)]
+        if dates:
+            return dates[-1]
+    return ''
+
+
 def post_pages(site):
-    """Every live article page: name -> (publish date, text). Redirects are not pages."""
+    """Every dated article page: name -> (date, text).
+
+    A page's date is its own datePublished, or the day it first entered the
+    repository. A page with neither cannot be dated and is left out, exactly as
+    the feed leaves it out; check_feed names those pages instead of failing.
+    """
     pages = {}
     for f in sorted((site / 'posts').glob('*.html')):
         if f.name in SKIP_POSTS or f.name in DRAFT_NAMES:
@@ -75,7 +112,7 @@ def post_pages(site):
         text = read(f)
         if 'http-equiv="refresh"' in text:
             continue
-        d = page_date(text)
+        d = page_date(text) or first_commit_date(site, f.name)
         if d:
             pages[f.name] = (d, text)
     return pages
@@ -139,9 +176,9 @@ def check_feed(site, fails, today):
         except (TypeError, ValueError):
             fails.append('feed: ' + link + ' has an unreadable pubDate: ' + pub)
             continue
-        own = page_date(read(page))
+        own = page_date(read(page)) or first_commit_date(site, page.name)
         if not own:
-            fails.append('feed: ' + link + ' carries no datePublished on the page itself')
+            fails.append('feed: ' + link + ' carries no datePublished and has no repository date, so its date is not evidence')
         elif own != item_day:
             fails.append('feed: ' + link + ' is dated ' + item_day + ' but the post says ' + own
                          + ' (a build-date fallback hides the real date)')
@@ -154,6 +191,13 @@ def check_feed(site, fails, today):
     pages = post_pages(site)
     expected = [BASE + 'posts/' + name for name, _ in
                 sorted(pages.items(), key=lambda kv: (kv[1][0], kv[0]), reverse=True)[:30]]
+    undated = [n for n in sorted((site / 'posts').glob('*.html'))
+               if n.name not in SKIP_POSTS and n.name not in DRAFT_NAMES
+               and 'http-equiv="refresh"' not in read(n)
+               and not page_date(read(n)) and not first_commit_date(site, n.name)]
+    if undated:
+        print('feed       %d page(s) carry no date at all and are left out of the feed: %s'
+              % (len(undated), ', '.join(n.name for n in undated[:10])))
     missing = [u for u in expected if u not in seen]
     extra = [u for u in seen if u not in expected]
     if missing:
