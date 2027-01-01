@@ -17,3 +17,8 @@
 @media(max-width:720px){.feature-shell:not(:has(img)) .guide-card{min-height:0;padding:0!important}.feature-shell:not(:has(img)) .guide-body{padding:20px!important}.feature-shell:not(:has(img)) h3{font-size:20px!important}.feature-shell:not(:has(img)) .read-link{display:none!important}.guide-card:not(:has(img)) h3{font-size:17px!important}.guide-card:not(:has(img)) p{display:-webkit-box!important;-webkit-line-clamp:2;font-size:12px!important;margin:10px 0 0!important}}
 
 .guide-card.no-media{grid-template-columns:1fr!important}.guide-card.no-media .guide-body{grid-column:1/-1!important}.guide-card.no-media h3{font-size:17px!important}.guide-media[hidden]{display:none!important}
+
+/* A card whose deadline has passed: same slot as the topic tag, muted so it cannot be
+   mistaken for a live guide at a glance. */
+.guide-meta .tag.tag-closed{background:#e7e1d9;color:#5c534a;margin-left:6px}
+[data-theme=dark] .guide-meta .tag.tag-closed{background:#3b342e;color:#cfc5b9}

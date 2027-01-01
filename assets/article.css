@@ -47,3 +47,7 @@ article.post .box:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(73,71
 /* official product logo between category chip and heading (remote_media.apply) */
 .tool-logo{display:block;width:76px;height:76px;object-fit:contain;border-radius:16px;padding:5px;margin:12px 0 8px;background:#fff}
 @media (max-width:640px){.tool-logo{width:64px;height:64px}}
+
+/* A card whose deadline has passed: same slot as the topic tag, muted so it cannot be
+   mistaken for a live guide at a glance. */
+.tag.tag-closed{background:#e7e1d9;color:#5c534a;margin-left:6px}
