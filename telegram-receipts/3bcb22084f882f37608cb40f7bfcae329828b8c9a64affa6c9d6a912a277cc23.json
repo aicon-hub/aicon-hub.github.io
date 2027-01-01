@@ -1,7 +1,9 @@
 {
   "post_id": "sdp27a",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "53090919646",
-  "message_ids": []
+  "message_ids": [
+    1015
+  ]
 }
