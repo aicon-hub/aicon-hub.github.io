@@ -353,10 +353,10 @@ def seo_pass():
  from datetime import datetime
  items=[]
  for f in sorted((OUT/'posts').glob('*.html')):
-  if f.name in ('index.html','_template.html','article-template.html'):continue
+  if f.name in ('index.html','_template.html','article-template.html','about-aicon.html'):continue
   txt=f.read_text()
   if 'http-equiv="refresh"' in txt:continue
-  mt=re.search(r'<title>(.*?)</title>',txt,re.S);md=re.search(r'"datePublished":"([^"]+)"',txt)
+  mt=re.search(r'<title>(.*?)</title>',txt,re.S);md=re.search(r'"datePublished"\s*:\s*"([^"]+)"',txt)
   mdesc=re.search(r'<meta name="description" content="([^"]*)"',txt)
   if not mt:continue
   items.append((md[1] if md else today,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else ''))
