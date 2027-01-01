@@ -331,6 +331,50 @@ def first_commit_date(rel):
  dates=[x for x in out.stdout.split() if re.match(r'\d{4}-\d{2}-\d{2}$',x)]
  return dates[-1] if dates else ''
 
+def share_image_fallback(site):
+ # A guide with no share image shows a blank card in a forward. remote_media.py strips an
+ # SVG og:image and re-adds one only when it finds a suitable picture, so a page with no
+ # figure capture is left with none. Give it its own card panel instead.
+ import re as _re
+ index=(site/'posts/index.html').read_text()
+ cards={}
+ for block in index.split('<article class="post-card"')[1:]:
+  href=_re.search(r'href="(?:https://aicon-hub\.github\.io)?/posts/([^"]+)\.html"', block)
+  img=_re.search(r'<img[^>]*src="([^"]+)"', block)
+  if not href or not img:continue
+  slug,src=href.group(1),img.group(1)
+  if src.lower().split('?')[0].endswith('.svg'):continue
+  cards.setdefault(slug,src)
+ n=0
+ for page in sorted((site/'posts').glob('*.html')):
+  if page.name in ('index.html','about-aicon.html') or page.name in DRAFT_PAGES:continue
+  text=page.read_text()
+  if 'property="og:image"' in text:continue
+  src=cards.get(page.stem)
+  if not src:
+   # No raster card image either: rasterise the page's own share artwork so the
+   # preview is a picture every crawler and chat app will render.
+   svg=ROOT/'assets/og'/(page.stem+'.svg')
+   if svg.exists():
+    (site/'assets/og').mkdir(parents=True,exist_ok=True)
+    png=site/'assets/og'/(page.stem+'.png')
+    try:
+     import cairosvg
+     cairosvg.svg2png(url=str(svg),write_to=str(png),output_width=1200,output_height=630)
+     src='/assets/og/'+png.name
+    except Exception as e:
+     print('share image rasterise failed',page.stem,e)
+   if not src:continue
+  url=src if src.startswith('http') else 'https://aicon-hub.github.io'+src
+  for name in ['og:image','twitter:image']:
+   text=_re.sub(r'<meta\b(?=[^>]*(?:name|property)=["\']'+name+r'["\'])[^>]*>','',text,flags=_re.I)
+   text=text.replace('</head>','<meta '+('property' if name=='og:image' else 'name')+'="'+name+'" content="'+url+'"/></head>',1)
+  text=_re.sub(r'<meta\b(?=[^>]*(?:name|property)=["\']twitter:card["\'])[^>]*>','',text,flags=_re.I)
+  text=text.replace('</head>','<meta name="twitter:card" content="summary_large_image"/></head>',1)
+  page.write_text(text);n+=1
+ print('share image fallback:',n,'pages')
+ return n
+
 def seo_pass():
  import json,re
  from datetime import date
@@ -537,6 +581,7 @@ def main():
  except Exception as e: print("cardmedia failed",e)
  from official_galleries import apply as official_galleries_apply; official_galleries_apply(OUT)
  from subject_logos import apply as subject_logos_apply; subject_logos_apply(OUT)
+ share_image_fallback(OUT)
  seo_pass()
  # Duplicate guard: flag live posts that share a rare official page or a near-identical title,
  # so a rebuilt contest or scheme is caught instead of published a second time.
