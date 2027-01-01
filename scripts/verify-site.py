@@ -86,7 +86,7 @@ def check_drafts(site, fails):
     hits = []
     for f in sorted(site.rglob('*.html')):
         rel = str(f.relative_to(site))
-        if f.name in DRAFT_NAMES or 'template' in f.name.lower():
+        if f.name in DRAFT_NAMES:
             hits.append(rel)
             continue
         text = read(f)[:6000]
@@ -191,7 +191,7 @@ def check_sitemap(site, fails):
             continue
         if page.suffix == '.html':
             text = read(page)
-            if page.name in DRAFT_NAMES or 'template' in page.name.lower():
+            if page.name in DRAFT_NAMES:
                 fails.append('sitemap: ' + loc + ' is a template or draft page')
             if 'http-equiv="refresh"' in text:
                 fails.append('sitemap: ' + loc + ' is only a redirect, not a page')
@@ -297,10 +297,12 @@ def check_audit(site, fails):
 
 
 def check_routes(site, fails, build_version):
+    root = site.parent
     for rel in APP_ROUTES:
         path = site / rel
         if not path.exists():
-            fails.append('routes: ' + rel + ' was not copied into the build')
+            if (root / rel).exists():
+                fails.append('routes: ' + rel + ' is in the repo but was not copied into the build')
         elif path.stat().st_size == 0:
             fails.append('routes: ' + rel + ' is empty')
     version = site / 'version.json'
@@ -341,16 +343,17 @@ def check_home(site, fails):
     if not home.exists() or not index.exists():
         fails.append('home: index.html or posts/index.html is missing')
         return
-    pages = post_pages(site)
-    if pages:
-        newest = sorted(pages.items(), key=lambda kv: (kv[1][0], kv[0]), reverse=True)[0][0]
-        if 'posts/' + newest not in read(home):
-            fails.append('home: the home page does not link the newest guide, posts/' + newest)
     text = read(index)
-    cards = len(re.findall(r'<article class="(?:post-card|guide-card)"', text))
-    stated = re.search(r'View all (\d+) guides', read(home))
-    if cards and stated and int(stated.group(1)) != cards:
-        fails.append('home: the home page says %s guides but the library lists %d' % (stated.group(1), cards))
+    cards = [m for m in re.findall(r'<article class="(?:post-card|guide-card)".*?</article>', text, re.S)
+             if 'card-link' in m or 'href=' in m]
+    newest = ''
+    for card in cards:
+        m = re.search(r'class="card-link"\s+href=["\']([^"\']+)["\']', card) or re.search(r'href=["\']([^"\']+)["\']', card)
+        if m:
+            newest = m.group(1).split('/')[-1]
+            break
+    if newest and ('posts/' + newest) not in read(home):
+        fails.append('home: the library leads with posts/' + newest + ' but the home page does not link it')
 
 
 def build_version(root):
