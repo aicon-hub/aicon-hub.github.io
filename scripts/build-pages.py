@@ -611,4 +611,10 @@ def main():
  apply_funded_discovery(OUT)
  audit_description_fragments()
  print('Built',len(audit),'article cards')
+ # Refuse to publish a build whose generated files are wrong. verify_site.py
+ # names the fault for each check; scripts/test-verify-site.py proves they fire.
+ from verify_site import main as verify_main
+ if verify_main(['verify-site.py',str(OUT)]):
+  raise SystemExit('verify-site refused this build')
+
 if __name__=='__main__':main()
