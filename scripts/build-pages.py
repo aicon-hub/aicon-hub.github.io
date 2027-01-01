@@ -422,10 +422,12 @@ def seo_pass():
   stamp=md[1] if md else first_commit_date('posts/'+f.name)
   if not stamp:
    undated.append(f.name);continue
-  items.append((stamp,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else ''))
- items.sort(reverse=True)
+  items.append((stamp,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else '',f.name))
+ # Date then file name, which is the order scripts/verify_site.py checks the newest 30
+ # against. A title tiebreak inside one day disagreed with the gate and refused good builds.
+ items.sort(key=lambda it:(it[0],it[4]),reverse=True)
  rss=['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0"><channel>','<title>AiCoN</title>','<link>'+base+'</link>','<description>Plain-language, source-checked guides to tech, AI tools, scholarships and opportunities.</description>']
- for d,t2,u2,desc2 in items[:30]:
+ for d,t2,u2,desc2,_name in items[:30]:
   try:pd=format_datetime(datetime.fromisoformat(d))
   except (ValueError,NameError):pd=format_datetime(datetime.now())
   rss.append('<item><title>'+xesc(t2)+'</title><link>'+xesc(u2)+'</link><guid>'+xesc(u2)+'</guid><pubDate>'+pd+'</pubDate><description>'+xesc(desc2)+'</description></item>')
