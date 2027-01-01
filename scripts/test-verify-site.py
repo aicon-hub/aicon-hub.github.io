@@ -9,6 +9,7 @@ fails and names the fault. A check that stays green on its own fault is not a
 check, so this script exits 1 the moment one does.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -23,6 +24,7 @@ VERIFY = HERE / 'verify-site.py'
 IST = timezone(timedelta(hours=5, minutes=30))
 BASE = 'https://aicon-hub.github.io/'
 TODAY = datetime.now(IST).date()
+GIT_DAY = (TODAY - timedelta(days=60)).isoformat()
 
 
 def post(name, title, day):
@@ -93,6 +95,30 @@ def build_good(root):
     (root / 'settings' / 'index.html').write_text('<html><body>settings</body></html>')
     (root / 'scripts').mkdir(exist_ok=True)
     (root / 'scripts' / 'build-pages.py').write_text("APP_VERSION='1.5.1'\n")
+    # A page with no datePublished: its date comes from the day it entered the repo.
+    (site / 'posts' / 'd.html').write_text(
+        '<!doctype html><html><head><title>Guide d | AiCoN</title></head>'
+        '<body><article><h1>Guide d</h1><p>Body.</p></article></body></html>')
+    stamp = format_datetime(datetime.fromisoformat(GIT_DAY).replace(tzinfo=IST))
+    text = (site / 'feed.xml').read_text().replace('</channel>',
+        '<item><title>d.html</title><link>%sposts/d.html</link><pubDate>%s</pubDate>'
+        '<description>d</description></item></channel>' % (BASE, stamp))
+    (site / 'feed.xml').write_text(text)
+    (site / 'sitemap.xml').write_text(sitemap(extra=[BASE + 'posts/d.html']))
+    (site / 'posts' / 'index.html').write_text(
+        (site / 'posts' / 'index.html').read_text().replace(
+            '</body>', '<article class="post-card"><a class="card-link" href="posts/d.html">x</a></article></body>'))
+    rows = json.loads((site / 'share-metadata-audit.json').read_text())
+    rows.append({'path': 'posts/d.html', 'title': 'Guide d', 'description': 'A real description of d',
+                 'url': BASE + 'posts/d.html', 'image': None})
+    (site / 'share-metadata-audit.json').write_text(json.dumps(rows))
+    subprocess.run(['git', 'init', '-q'], cwd=str(root), check=True)
+    subprocess.run(['git', 'add', '-A'], cwd=str(root), check=True)
+    env = dict(os.environ, GIT_AUTHOR_DATE=GIT_DAY + 'T10:00:00+0530',
+               GIT_COMMITTER_DATE=GIT_DAY + 'T10:00:00+0530',
+               GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@example.com',
+               GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@example.com')
+    subprocess.run(['git', 'commit', '-qm', 'site'], cwd=str(root), check=True, env=env)
     return site
 
 
@@ -178,6 +204,30 @@ def main():
                 '<html><body><div class="guide-grid"><article class="guide-card"><a href="posts/a.html">a</a></article></div>'
                 '<p>View all 9 guides</p></body></html>')
 
+        def undated_page_stamped(site):
+            # A page with no datePublished must take its git date, never today.
+            page = site / 'posts' / 'd.html'
+            page.write_text(page.read_text().replace(
+                '</head>', '<script type="application/ld+json">{"datePublished": "%s"}</script></head>' % GIT_DAY))
+            stamp = format_datetime(datetime.now(IST))
+            text = (site / 'feed.xml').read_text()
+            (site / 'feed.xml').write_text(re.sub(r'(<link>%sposts/d\.html</link><pubDate>)[^<]+' % BASE,
+                                                  r'\g<1>' + stamp, text))
+
+        def undated_page_in_feed(site):
+            # A page with no date at all must be left out of the feed, not dated.
+            (site / 'posts' / 'e.html').write_text(
+                '<!doctype html><html><head><title>Guide e | AiCoN</title></head>'
+                '<body><article><h1>Guide e</h1><p>Body.</p></article></body></html>')
+            (site / 'sitemap.xml').write_text(sitemap(extra=[BASE + 'posts/d.html', BASE + 'posts/e.html']))
+            text = (site / 'feed.xml').read_text().replace('</channel>',
+                '<item><title>e</title><link>%sposts/e.html</link><pubDate>%s</pubDate>'
+                '<description>d</description></item></channel>'
+                % (BASE, format_datetime(datetime.now(IST))))
+            (site / 'feed.xml').write_text(text)
+
+        fault('an undated page stamped with the build date', 'build-date fallback', undated_page_stamped)
+        fault('a page with no date at all placed in the feed', 'has no repository date', undated_page_in_feed)
         fault('feed items stamped with the build date', 'build-date fallback', feed_build_dates)
         fault('a template page served at posts/welcome.html', 'welcome.html is a template', welcome_page)
         fault('the newest post missing from the feed', 'missing from the feed', feed_hides_newest)
@@ -196,6 +246,7 @@ def main():
         for name, expected, mutate in faults:
             trial = root / ('fault-' + re.sub(r'\W+', '-', name)[:40])
             shutil.copytree(good, trial)
+            shutil.copytree(root / '.git', trial / '.git')
             mutate(trial)
             code, out = run(trial)
             if code == 0:
