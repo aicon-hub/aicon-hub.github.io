@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prove that scripts/verify-site.py fails on the faults it was written for.
+"""Prove that scripts/verify_site.py fails on the faults it was written for.
 
     python3 scripts/test-verify-site.py
 
@@ -20,7 +20,7 @@ from email.utils import format_datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERIFY = HERE / 'verify-site.py'
+VERIFY = HERE / 'verify_site.py'
 IST = timezone(timedelta(hours=5, minutes=30))
 BASE = 'https://aicon-hub.github.io/'
 TODAY = datetime.now(IST).date()

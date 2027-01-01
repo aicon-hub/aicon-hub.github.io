@@ -369,7 +369,7 @@ def seo_pass():
  from datetime import datetime
  items=[];undated=[]
  for f in sorted((OUT/'posts').glob('*.html')):
-  if f.name in ('index.html','_template.html','article-template.html','about-aicon.html'):continue
+  if f.name in ('index.html','about-aicon.html') or f.name in DRAFT_PAGES:continue
   txt=f.read_text()
   if 'http-equiv="refresh"' in txt:continue
   mt=re.search(r'<title>(.*?)</title>',txt,re.S);md=re.search(r'"datePublished"\s*:\s*"([^"]+)"',txt)
@@ -392,7 +392,7 @@ def seo_pass():
 
 def write_llms():
  base='https://aicon-hub.github.io/'
- n=len([f for f in (OUT/'posts').glob('*.html') if f.name not in ('index.html','about-aicon.html') and 'template' not in f.name])
+ n=len([f for f in (OUT/'posts').glob('*.html') if f.name not in ('index.html','about-aicon.html') and f.name not in DRAFT_PAGES])
  lines=['# AiCoN','',
  '> AiCoN is a source-checked guide site for readers in Kerala and across India: verified tech and AI tool guides, scholarship and government service guides, and student events. It was founded by Muhammed Salman CC, runs without ads or affiliate links, and is published at '+base+'.','',
  '## Key sections','',
@@ -478,7 +478,7 @@ def main():
   text,rec=transform(path.read_text(),str(path.relative_to(OUT)))
   if rec:
    path.write_text(text)
-   if 'template' not in path.name and path.name!='about-aicon.html':audit.append(rec)
+   if path.name!='about-aicon.html' and path.name not in DRAFT_PAGES:audit.append(rec)
  (OUT/'share-metadata-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2))
  # Remove old local-logo panels before the contents list is generated.
  for page in (OUT/'posts').glob('*.html'):

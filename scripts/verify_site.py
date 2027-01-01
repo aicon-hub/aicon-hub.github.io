@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify the built _site before it is deployed.
 
-    python3 scripts/verify-site.py [SITE_DIR]
+    python3 scripts/verify_site.py [SITE_DIR]
 
 Runs on the artifact the deploy would publish (default: _site) and exits 1,
 listing every fault, when a generated file is wrong. It never rewrites the site.
