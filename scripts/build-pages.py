@@ -431,7 +431,7 @@ def main():
  import base64 as _b64
  for _f in (OUT/'preview-2026').rglob('*.png.b64'):
   _f.with_suffix('').write_bytes(_b64.b64decode(_f.read_text()));_f.unlink()
- for draft in ['_template.html','article-template.html']:
+ for draft in ['_template.html','article-template.html','welcome.html']:
   (OUT/'posts'/draft).unlink(missing_ok=True)
  # Standalone AGPL avatar guide: decode corresponding source, load independent host.
  import base64
