@@ -1,7 +1,9 @@
 {
   "post_id": "ais27b",
   "article_url": "none",
-  "status": "claimed",
+  "status": "partial",
   "run_id": "53161981476",
-  "message_ids": []
+  "message_ids": [
+    1036
+  ]
 }
