@@ -425,7 +425,11 @@ def seo_pass():
   items.append((stamp,' '.join(mt[1].split()),base+'posts/'+f.name,mdesc[1] if mdesc else '',f.name))
  # Date then file name, which is the order scripts/verify_site.py checks the newest 30
  # against. A title tiebreak inside one day disagreed with the gate and refused good builds.
- items.sort(key=lambda it:(it[0],it[4]),reverse=True)
+ # The key is the day only, not the whole stamp: a page dated 2026-12-31T09:30:00+05:30 sorts
+ # above a page dated 2026-12-31 as a string, while the gate reads both as 2026-12-31 and
+ # falls to the file name. That mismatch pushed one post out of the feed and pulled another
+ # in, and refused a correct build on 2 January 2027.
+ items.sort(key=lambda it:(it[0][:10],it[4]),reverse=True)
  rss=['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0"><channel>','<title>AiCoN</title>','<link>'+base+'</link>','<description>Plain-language, source-checked guides to tech, AI tools, scholarships and opportunities.</description>']
  for d,t2,u2,desc2,_name in items[:30]:
   try:pd=format_datetime(datetime.fromisoformat(d))
