@@ -98,6 +98,29 @@ def first_commit_date(site, name):
     return ''
 
 
+def page_stamp(text):
+    """The page's own publish stamp, with its time when the page gives one."""
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', text)
+    if m:
+        return m.group(1)
+    m = re.search(r'property="article:published_time" content="([^"]+)"', text)
+    return m.group(1) if m else None
+
+
+def stamp_key(stamp):
+    """A sortable form: the day, then the time when the page gives one, else midnight.
+
+    The feed builder and this gate both sort on this, so the two cannot disagree about
+    the order of two posts that share a day. Reading only the day made a page stamped
+    2026-12-31T09:30:00+05:30 tie with a page stamped 2026-12-31 and fall to the file
+    name here, while the builder ranked the timed one first and refused a good build.
+    """
+    s = (stamp or '').strip()
+    if len(s) >= 19 and s[10] in 'T ':
+        return s[:10] + ' ' + s[11:19]
+    return s[:10] + ' 00:00:00'
+
+
 def post_pages(site):
     """Every dated article page: name -> (date, text).
 
@@ -189,8 +212,9 @@ def check_feed(site, fails, today):
     if order != sorted(order, reverse=True):
         fails.append('feed: items are not newest first')
     pages = post_pages(site)
+    keys = {name: stamp_key(page_stamp(text) or day) for name, (day, text) in pages.items()}
     expected = [BASE + 'posts/' + name for name, _ in
-                sorted(pages.items(), key=lambda kv: (kv[1][0], kv[0]), reverse=True)[:30]]
+                sorted(pages.items(), key=lambda kv: (keys[kv[0]], kv[0]), reverse=True)[:30]]
     undated = [n for n in sorted((site / 'posts').glob('*.html'))
                if n.name not in SKIP_POSTS and n.name not in DRAFT_NAMES
                and 'http-equiv="refresh"' not in read(n)
